@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes list · Field · Marky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("theme");
+  var s = localStorage.getItem("marky-field-theme");
+  var sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = (q || s || sys) === "dark" ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Design system</a>
+    <a href="list.html" aria-current="page">Notes list</a>
+    <a href="note.html">Notes preview</a>
+    <a href="search.html">Search</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">Notes list</p>
+  <h1>Home</h1>
+  <p class="lede">Where the app opens. Pinned notes stay above the rest, and the rest are ordered by last edit. Search and import are icon buttons. New note is the create button. Switch the theme in the header to see the same screens in dark.</p>
+  <div class="gallery">
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="scroll with-fab">
+          <div class="list-head">
+            <h2 class="list-title">Notes</h2>
+            <span>
+              <button class="icon-btn" type="button" aria-label="Search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg></button>
+              <button class="icon-btn" type="button" aria-label="Import a Markdown file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4.5v9" stroke-linecap="round"/><path d="M8.2 10.2 12 14l3.8-3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke-linecap="round"/></svg></button>
+            </span>
+          </div>
+          <p class="section-label">Pinned</p>
+          <div class="list">
+            <button class="note-card" type="button">
+              <div class="note-card-title">Packing list</div>
+              <div class="note-card-preview">Cash, tote, notebook, and the charger that always gets left.</div>
+              <div class="note-card-meta">Pinned · Yesterday</div>
+            </button>
+          </div>
+          <p class="section-label">Recent</p>
+          <div class="list">
+            <button class="note-card" type="button">
+              <div class="note-card-title">Weekend market</div>
+              <div class="note-card-preview">The riverside market opens at eight. Bring the canvas bag.</div>
+              <div class="note-card-meta">2h ago</div>
+            </button>
+            <button class="note-card" type="button">
+              <div class="note-card-title">Camera settings</div>
+              <div class="note-card-preview">ISO 200 outdoors, f/4 if the light holds through the morning.</div>
+              <div class="note-card-meta">Yesterday</div>
+            </button>
+            <button class="note-card" type="button">
+              <div class="note-card-title">Bread</div>
+              <div class="note-card-preview">Start the levain the night before. Bake in a hot pot.</div>
+              <div class="note-card-meta">Monday</div>
+            </button>
+          </div>
+        </div>
+        <button class="fab" type="button" aria-label="New note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Populated</h3>
+      <p class="caption">First launch looks like this: a few sample notes, so the app is not blank. An imported note lands at the top of Recent, because its edited time is the import time.</p>
+    </article>
+
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="scroll empty-host">
+          <div class="list-head">
+            <h2 class="list-title">Notes</h2>
+            <span>
+              <button class="icon-btn" type="button" aria-label="Search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg></button>
+              <button class="icon-btn" type="button" aria-label="Import a Markdown file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4.5v9" stroke-linecap="round"/><path d="M8.2 10.2 12 14l3.8-3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke-linecap="round"/></svg></button>
+            </span>
+          </div>
+          <div class="empty">
+            <div class="glyph"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg></div>
+            <h3>No notes yet</h3>
+            <p>Write something, or import a Markdown file.</p>
+          </div>
+        </div>
+        <button class="fab" type="button" aria-label="New note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Empty</h3>
+      <p class="caption">After every note is deleted. The create button and import stay, because those are the next steps.</p>
+    </article>
+
+    <article class="specimen">
+      <div class="device"><div class="screen has-snack">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="scroll with-fab">
+          <div class="list-head">
+            <h2 class="list-title">Notes</h2>
+            <span>
+              <button class="icon-btn" type="button" aria-label="Search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg></button>
+              <button class="icon-btn" type="button" aria-label="Import a Markdown file"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4.5v9" stroke-linecap="round"/><path d="M8.2 10.2 12 14l3.8-3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke-linecap="round"/></svg></button>
+            </span>
+          </div>
+          <p class="section-label">Pinned</p>
+          <div class="list">
+            <button class="note-card" type="button">
+              <div class="note-card-title">Packing list</div>
+              <div class="note-card-preview">Cash, tote, notebook, and the charger that always gets left.</div>
+              <div class="note-card-meta">Pinned · Yesterday</div>
+            </button>
+          </div>
+          <p class="section-label">Recent</p>
+          <div class="list">
+            <button class="note-card" type="button">
+              <div class="note-card-title">Weekend market</div>
+              <div class="note-card-preview">The riverside market opens at eight. Bring the canvas bag.</div>
+              <div class="note-card-meta">2h ago</div>
+            </button>
+          </div>
+        </div>
+        <div class="snackbar">Couldn’t import that file.</div>
+        <button class="fab" type="button" aria-label="New note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Import failed</h3>
+      <p class="caption">The list stays where it was. The snackbar is the whole error. A failed import does not open a dialog and does not add a note.</p>
+    </article>
+  </div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
