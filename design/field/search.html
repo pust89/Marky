@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search · Field · Marky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("theme");
+  var s = localStorage.getItem("marky-field-theme");
+  var sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = (q || s || sys) === "dark" ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Design system</a>
+    <a href="list.html">Notes list</a>
+    <a href="note.html">Notes preview</a>
+    <a href="search.html" aria-current="page">Search</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">Search</p>
+  <h1>Find a note</h1>
+  <p class="lede">Search looks through every title and every note. A match in the title ranks above a match in the text. The field is focused when the screen opens, so the keyboard is up. The match is the highlight color from the design system.</p>
+  <div class="gallery">
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="search-bar">
+          <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="search-field is-focused" role="search"><span class="caret"></span><span class="placeholder">Search notes</span></div>
+        </div>
+        <div class="scroll empty-host">
+          <div class="empty">
+            <div class="glyph"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg></div>
+            <h3>Search your notes</h3>
+            <p>Look through titles and the text of every note.</p>
+          </div>
+        </div>
+        <div class="keyboard"><span>System keyboard</span><i class="grab"></i></div>
+      </div></div>
+      <h3>Start typing</h3>
+      <p class="caption">Nothing has been entered. The empty state tells you what search covers. Results appear as you type.</p>
+    </article>
+
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="search-bar">
+          <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="search-field is-focused" role="search"><span>market</span><span class="caret"></span></div>
+        </div>
+        <div class="scroll">
+          <p class="section-label">2 notes</p>
+          <div class="list">
+            <button class="note-card" type="button">
+              <div class="note-card-title">Weekend <mark>market</mark></div>
+              <div class="note-card-preview">The riverside <mark>market</mark> opens at eight. Bring the canvas bag.</div>
+            </button>
+            <button class="note-card" type="button">
+              <div class="note-card-title">Saturday stalls</div>
+              <div class="note-card-preview">Get there before the riverside <mark>market</mark> fills the path.</div>
+            </button>
+          </div>
+        </div>
+        <div class="keyboard"><span>System keyboard</span><i class="grab"></i></div>
+      </div></div>
+      <h3>Results</h3>
+      <p class="caption">Weekend market is first because the word is in the title. Saturday stalls matches only in the text, so it comes second.</p>
+    </article>
+
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="search-bar">
+          <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="search-field is-focused" role="search"><span>quark</span><span class="caret"></span></div>
+        </div>
+        <div class="scroll empty-host">
+          <div class="empty">
+            <div class="glyph"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg></div>
+            <h3>No matches</h3>
+            <p>Nothing contains “quark”.</p>
+          </div>
+        </div>
+        <div class="keyboard"><span>System keyboard</span><i class="grab"></i></div>
+      </div></div>
+      <h3>No results</h3>
+      <p class="caption">The query stays in the field so it can be edited. The sentence repeats the word that failed.</p>
+    </article>
+  </div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

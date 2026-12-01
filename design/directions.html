@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marky — three directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #E8E4DE;
+    --ink: #241E18;
+    --muted: #6F675F;
+    --line: #D5CFC6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 56px 32px 96px; }
+  .kicker {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 { margin: 0 0 16px; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
+  .lede { max-width: 68ch; margin: 0 0 12px; }
+  .lede strong { font-weight: 600; }
+  .direction { padding: 40px 0 12px; border-top: 1px solid var(--line); margin-top: 36px; }
+  .direction h2 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.03em; font-weight: 600; }
+  .thesis { max-width: 68ch; margin: 0 0 20px; }
+  .nodes {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 5px 18px;
+    margin: 0 0 28px;
+    max-width: 760px;
+    font-size: 15px;
+  }
+  .nodes dt { color: var(--muted); }
+  .nodes dd { margin: 0; }
+  .pair { display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-top: 14px; max-width: 390px; color: var(--muted); font-size: 14px; }
+  figcaption strong { color: var(--ink); font-weight: 600; }
+
+  .device {
+    width: 390px;
+    height: 844px;
+    border-radius: 40px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 0 0 10px #1c1c1c, 0 28px 50px rgba(28, 22, 16, .22);
+  }
+  .screen {
+    width: 390px;
+    height: 844px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .status {
+    height: 52px;
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 22px 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .battery {
+    width: 25px;
+    height: 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    position: relative;
+    opacity: .9;
+  }
+  .battery::before {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    width: 16px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+  .battery::after {
+    content: "";
+    position: absolute;
+    right: -3.5px;
+    top: 3px;
+    width: 2px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 0 1px 1px 0;
+  }
+  .body { flex: 1; overflow: auto; min-height: 0; }
+  .body::-webkit-scrollbar { width: 4px; }
+  .body::-webkit-scrollbar-thumb { background: rgba(36, 30, 24, .28); border-radius: 4px; }
+  .home {
+    height: 28px;
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+  }
+  .home span, .keyboard .grab {
+    width: 128px;
+    height: 5px;
+    border-radius: 3px;
+    background: currentColor;
+    opacity: .85;
+  }
+  .icon {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 22px;
+  }
+  .icon svg { width: 22px; height: 22px; display: block; }
+  .bar {
+    flex: none;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    gap: 8px;
+  }
+  .bar-title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; padding-left: 12px; }
+  .bar-actions { display: flex; }
+  .list-title { margin: 4px 0 8px; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+  .list-head { display: flex; align-items: flex-end; justify-content: space-between; padding-right: 4px; }
+  .editorial .row-top .row-meta, .field .row-top .row-meta { display: none; }
+  .instrument .pin-line { display: none; }
+  .row { display: block; width: 100%; border: 0; background: transparent; text-align: left; padding: 0; }
+  .group-label { font-size: 12px; font-weight: 600; }
+  .fab {
+    position: absolute;
+    right: 20px;
+    bottom: 28px;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+  }
+  .fab svg { width: 24px; height: 24px; }
+  .dock {
+    flex: none;
+    border-top: 1px solid transparent;
+  }
+  .dock button {
+    width: 100%;
+    height: 52px;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .segment { display: flex; align-items: center; }
+  .segment button { border: 0; background: transparent; }
+  .note-pad { padding: 8px 24px 28px; }
+  .doc-title { margin: 0; }
+  .node-h { margin: 0; }
+  .node-p { margin: 8px 0 0; }
+  .node-ul, .node-ol, .tasks { margin: 8px 0 0; }
+  .node-quote { margin: 16px 0 0; }
+  .node-code { margin: 16px 0 0; }
+  .node-code code { font-family: inherit; }
+  .title-field { margin: 0; }
+  .source { margin: 12px 0 0; white-space: pre-wrap; }
+  .toolbar { flex: none; display: flex; gap: 2px; padding: 6px; }
+  .toolbar button {
+    flex: 1;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  .keyboard {
+    height: 196px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0 8px;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .screen[data-mode="preview"] .edit-only { display: none !important; }
+  .screen[data-mode="edit"] .preview-only { display: none !important; }
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 4px 0;
+  }
+  .task .box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid currentColor;
+    flex: none;
+    display: grid;
+    place-items: center;
+  }
+  .task.done .box::after {
+    content: "";
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translate(0, -1px);
+  }
+  .tasks { list-style: none; padding: 0; }
+  .tasks li { margin: 0; }
+  .footer-note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 68ch; color: var(--muted); }
+
+  /* Editorial — paper, serif, literary */
+  .editorial { font-family: "Source Sans 3", sans-serif; }
+  .editorial .screen { background: #F6F1E8; color: #241E18; }
+  .editorial .list-title,
+  .editorial .doc-title,
+  .editorial .node-h,
+  .editorial .node-p,
+  .editorial .node-ul,
+  .editorial .node-ol,
+  .editorial .task,
+  .editorial .node-quote,
+  .editorial .row-title,
+  .editorial .title-field,
+  .editorial .source,
+  .editorial .toolbar button { font-family: "Newsreader", "Iowan Old Style", Palatino, serif; }
+  .editorial .list-title { padding: 6px 0 0 24px; font-weight: 500; font-size: 40px; }
+  .editorial .group-label {
+    padding: 16px 24px 4px;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #7A6E62;
+    font-weight: 600;
+  }
+  .editorial .row { padding: 14px 24px 16px; border-bottom: 1px solid #E4D9C8; }
+  .editorial .row-title { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
+  .editorial .row-preview { margin-top: 3px; font-size: 15px; color: #6F675F; font-family: "Source Sans 3", sans-serif; }
+  .editorial .row-meta {
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: .02em;
+    color: #8A7D70;
+    font-family: "Source Sans 3", sans-serif;
+  }
+  .editorial .row.pinned .row-meta { color: #9C4A2B; }
+  .editorial .dock { border-top-color: #E4D9C8; background: #F6F1E8; }
+  .editorial .dock button { font-size: 17px; letter-spacing: -0.01em; }
+  .editorial .note-pad { padding: 8px 26px 20px; }
+  .editorial .doc-title { font-size: 36px; line-height: 1.08; font-weight: 500; letter-spacing: -0.02em; }
+  .editorial .node-h1 { margin-top: 18px; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+  .editorial .node-h2 { margin-top: 18px; font-size: 21px; font-weight: 500; line-height: 1.2; }
+  .editorial .node-h3 { margin-top: 14px; font-size: 18px; font-weight: 500; font-style: italic; }
+  .editorial .node-p { font-size: 18px; line-height: 1.5; }
+  .editorial .node-p code, .editorial li code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .78em;
+    background: #EBE3D6;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .editorial a { color: inherit; text-decoration-color: #9C4A2B; text-underline-offset: 3px; }
+  .editorial .node-ul, .editorial .node-ol { list-style: none; padding: 0; }
+  .editorial .node-ul li, .editorial .node-ol li { position: relative; padding-left: 20px; margin: 7px 0; font-size: 18px; line-height: 1.4; }
+  .editorial .node-ul li::before { content: "–"; position: absolute; left: 0; color: #9C4A2B; }
+  .editorial .node-ol { counter-reset: item; }
+  .editorial .node-ol li { counter-increment: item; }
+  .editorial .node-ol li::before {
+    content: counter(item) ".";
+    position: absolute;
+    left: 0;
+    color: #9C4A2B;
+    font-variant-numeric: oldstyle-nums;
+  }
+  .editorial .task { padding: 5px 0; font-size: 18px; }
+  .editorial .task .box { border-radius: 2px; }
+  .editorial .task.done .box { background: #9C4A2B; border-color: #9C4A2B; }
+  .editorial .task.done span:last-child { color: #8A7D70; }
+  .editorial .node-quote {
+    padding: 2px 0 2px 16px;
+    border-left: 2px solid #9C4A2B;
+    font-size: 20px;
+    line-height: 1.4;
+    font-style: italic;
+  }
+  .editorial .node-code {
+    background: #EBE3D6;
+    color: #241E18;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .editorial .screen[data-mode="edit"] [data-set-mode="edit"],
+  .editorial .screen[data-mode="preview"] [data-set-mode="preview"] {
+    color: #241E18;
+    box-shadow: inset 0 -1.5px 0 #241E18;
+  }
+  .editorial .segment button { padding: 8px 10px; color: #8A7D70; font-size: 16px; }
+  .editorial .title-field {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E4D9C8;
+  }
+  .editorial .source { font-size: 18px; line-height: 1.45; }
+  .editorial .toolbar { border-top: 1px solid #E4D9C8; background: #F6F1E8; }
+  .editorial .toolbar button { font-size: 16px; }
+  .editorial .keyboard { background: #E6DDD0; color: #6F675F; }
+
+  /* Instrument — dense tool, black, one red */
+  .instrument { font-family: "Instrument Sans", "Avenir Next", sans-serif; }
+  .instrument .screen { background: #F5F5F2; color: #111; }
+  .instrument .bar { border-bottom: 1px solid #E4E4E0; }
+  .instrument .group-label {
+    padding: 14px 16px 4px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #6B6B66;
+  }
+  .instrument .row { padding: 11px 16px 12px; border-bottom: 1px solid #E4E4E0; }
+  .instrument .row-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .instrument .row-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+  .instrument .row.pinned .row-title::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    background: #D81E1E;
+    vertical-align: 1px;
+  }
+  .instrument .row-meta { font-size: 12px; color: #6B6B66; font-variant-numeric: tabular-nums; flex: none; }
+  .instrument .row-preview {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #6B6B66;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .instrument .list-mount { padding-bottom: 96px; }
+  .instrument .fab { background: #111; color: #fff; border-radius: 4px; }
+  .instrument .note-pad { padding: 16px 20px 32px; }
+  .instrument .doc-title { font-size: 28px; line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; }
+  .instrument .node-h {
+    padding-left: 10px;
+    border-left: 3px solid #111;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .instrument .node-h1 { margin-top: 22px; font-size: 20px; }
+  .instrument .node-h2 { margin-top: 22px; font-size: 17px; }
+  .instrument .node-h3 { margin-top: 18px; font-size: 15px; }
+  .instrument .node-p { font-size: 16px; line-height: 1.45; }
+  .instrument strong { font-weight: 600; }
+  .instrument .node-p code, .instrument li code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .82em;
+    background: #E8E8E4;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  .instrument a { color: #D81E1E; text-decoration: none; font-weight: 600; }
+  .instrument .node-ul { list-style: none; padding: 0; }
+  .instrument .node-ul li { position: relative; padding-left: 16px; margin: 5px 0; font-size: 16px; }
+  .instrument .node-ul li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: #111;
+    position: absolute;
+    left: 0;
+    top: .55em;
+  }
+  .instrument .node-ol { margin-left: 0; padding-left: 22px; }
+  .instrument .node-ol li { margin: 5px 0; font-size: 16px; }
+  .instrument .node-ol li::marker { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .instrument .task { padding: 5px 0; font-size: 16px; }
+  .instrument .task .box { border-radius: 0; }
+  .instrument .task.done .box { background: #111; border-color: #111; }
+  .instrument .task.done span:last-child { color: #6B6B66; }
+  .instrument .node-quote {
+    margin: 18px -20px 0;
+    padding: 16px 20px;
+    background: #141414;
+    color: #F4F1EA;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .instrument .node-code {
+    margin: 0 -20px 0;
+    padding: 14px 20px 16px;
+    background: #161616;
+    color: #F3F1EA;
+    border-radius: 0;
+    border-top: 1px solid #2a2a2a;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .instrument .segment { border: 1px solid #111; border-radius: 2px; overflow: hidden; }
+  .instrument .segment button { padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .instrument .screen[data-mode="edit"] [data-set-mode="edit"],
+  .instrument .screen[data-mode="preview"] [data-set-mode="preview"] { background: #111; color: #fff; }
+  .instrument .title-field { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+  .instrument .source {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .instrument .toolbar { border-top: 1px solid #111; background: #F5F5F2; gap: 4px; }
+  .instrument .toolbar button {
+    border: 1px solid #111;
+    border-radius: 2px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+  }
+  .instrument .keyboard { background: #D9D9D4; color: #3f3f3c; }
+
+  /* Field — soft, thumb-first, sage */
+  .field { font-family: "Figtree", "Avenir Next", sans-serif; }
+  .field .screen { background: #E7EFEA; color: #17211C; }
+  .field .list-title { padding: 4px 0 0 20px; }
+  .field .list-mount { padding: 8px 16px 100px; }
+  .field .group-label { margin: 12px 4px 8px; color: #1F6B52; font-size: 13px; letter-spacing: .02em; }
+  .field .row {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 16px 13px;
+    margin-bottom: 10px;
+  }
+  .field .row-title { font-size: 17px; font-weight: 650; letter-spacing: -0.02em; font-weight: 600; }
+  .field .row-preview {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #5E6B64;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .field .row-meta { margin-top: 10px; font-size: 12px; font-weight: 600; color: #1F6B52; }
+  .field .fab { background: #1F6B52; color: #fff; border-radius: 50%; box-shadow: 0 8px 18px rgba(31, 107, 82, .28); }
+  .field .note-pad { padding: 8px 18px 16px; }
+  .field .doc-title { font-size: 30px; line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; }
+  .field .node-h1 { margin-top: 16px; font-size: 22px; font-weight: 600; color: #1F6B52; letter-spacing: -0.02em; }
+  .field .node-h2 { margin-top: 16px; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .field .node-h3 { margin-top: 12px; font-size: 16px; font-weight: 600; color: #1F6B52; }
+  .field .node-p { font-size: 16.5px; line-height: 1.5; }
+  .field .node-p code, .field li code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .8em;
+    background: #E4F0EA;
+    color: #1F6B52;
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  .field a { color: #1F6B52; text-underline-offset: 3px; font-weight: 600; }
+  .field .node-ul, .field .node-ol { padding-left: 22px; }
+  .field .node-ul li, .field .node-ol li { margin: 7px 0; font-size: 16.5px; line-height: 1.4; }
+  .field .node-ul li::marker { color: #1F6B52; }
+  .field .node-ol li::marker { color: #1F6B52; font-weight: 700; }
+  .field .tasks { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .field .task {
+    background: #fff;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+  .field .task .box { width: 22px; height: 22px; border-radius: 7px; border-color: #1F6B52; }
+  .field .task.done .box { background: #1F6B52; }
+  .field .task.done span:last-child { color: #5E6B64; }
+  .field .node-quote {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+  .field .node-code {
+    background: #1C2B24;
+    color: #E7F2EC;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .field .segment { background: #E4F0EA; border-radius: 999px; padding: 3px; }
+  .field .segment button { border-radius: 999px; padding: 7px 12px; color: #1F6B52; font-weight: 600; font-size: 14px; }
+  .field .screen[data-mode="edit"] [data-set-mode="edit"],
+  .field .screen[data-mode="preview"] [data-set-mode="preview"] { background: #fff; color: #17211C; }
+  .field .title-field { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
+  .field .source { font-size: 16px; line-height: 1.45; }
+  .field .toolbar { gap: 6px; padding: 8px; background: #E7EFEA; }
+  .field .toolbar button { background: #fff; color: #1F6B52; border-radius: 12px; font-weight: 650; font-weight: 600; font-size: 14px; }
+  .field .keyboard { background: #D5DDD8; color: #3E5148; }
+
+  .screen[data-mode="edit"] .note-pad { padding-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="kicker">Marky · phone only</p>
+  <h1>Three directions</h1>
+  <p class="lede">Same product in each frame: a local Markdown notebook for iOS and Android phones. No tablet layout and no desktop site. The screens are the notes list and the note. Search, import, export, pin, and delete stay where the spec puts them.</p>
+  <p class="lede">What changes is how a note feels to read. The nodes are the blocks the preview will render: title, headings, paragraph, bold, italic, inline code, link, lists, checklist, quote, and code block. The note opens in Preview. Switch to Edit to see the source and the formatting toolbar, which sits above the system keyboard and inserts the same Markdown a person could type.</p>
+
+  <section class="direction editorial" id="editorial">
+    <p class="kicker">01</p>
+    <h2>Editorial</h2>
+    <p class="thesis">The note is a page. A serif does the reading, a sans does the chrome, and rust shows up only on the pin, the link underline, list markers, and a ticked box. Choose this if Marky should feel like a small book you write in.</p>
+    <dl class="nodes">
+      <dt>Document title</dt><dd>Newsreader 36, medium weight, no rule.</dd>
+      <dt>Headings</dt><dd>Three serif sizes. The third level is italic. No color, no bar.</dd>
+      <dt>Paragraph</dt><dd>Newsreader 18 / 27. Bold and italic are the real serif cuts.</dd>
+      <dt>Inline code</dt><dd>Small mono chip, the color of the paper a shade darker.</dd>
+      <dt>Link</dt><dd>Same ink as the sentence. Underline in rust.</dd>
+      <dt>Bullet list</dt><dd>Hanging en dash in rust, not a disc.</dd>
+      <dt>Numbered list</dt><dd>Old-style figures in rust.</dd>
+      <dt>Checklist</dt><dd>Hairline square. Fills rust when ticked. Label dims.</dd>
+      <dt>Quote</dt><dd>Italic, larger than body, rust rule. No fill.</dd>
+      <dt>Code block</dt><dd>Mono on a warm inset panel with soft corners.</dd>
+      <dt>Edit mode</dt><dd>The source stays in the serif, so the marks read as part of the prose.</dd>
+    </dl>
+    <div class="pair">
+      <figure>
+        <div class="device"><div class="screen">
+          <div class="status"><span>9:41</span><span class="battery" aria-hidden="true"></span></div>
+          <div class="body">
+            <div class="list-head">
+              <h2 class="list-title">Notes</h2>
+              <span class="bar-actions">
+                <button class="icon" type="button" aria-label="Search"></button>
+                <button class="icon" type="button" aria-label="Import a Markdown file"></button>
+              </span>
+            </div>
+            <div class="list-mount"></div>
+          </div>
+          <div class="dock"><button type="button">＋&nbsp;&nbsp;New note</button></div>
+          <div class="home preview-only"><span></span></div>
+        </div></div>
+        <figcaption><strong>Notes list.</strong> Entries sit on the paper, split by a hairline. New note is a line at the bottom, not a floating button.</figcaption>
+      </figure>
+      <figure>
+        <div class="device"><div class="screen" data-mode="preview">
+          <div class="status"><span>9:41</span><span class="battery" aria-hidden="true"></span></div>
+          <div class="bar note-bar">
+            <button class="icon" type="button" aria-label="Back"></button>
+            <div class="segment" role="group" aria-label="Mode">
+              <button type="button" data-set-mode="edit">Edit</button>
+              <button type="button" data-set-mode="preview">Preview</button>
+            </div>
+            <button class="icon" type="button" aria-label="Pin, export, or delete"></button>
+          </div>
+          <div class="body">
+            <div class="note-pad">
+              <div class="preview-only note-mount"></div>
+              <div class="edit-only">
+                <p class="title-field">Weekend market</p>
+                <pre class="source"></pre>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar edit-only" aria-label="Formatting"></div>
+          <div class="keyboard edit-only"><span>System keyboard</span><i class="grab"></i></div>
+          <div class="home preview-only"><span></span></div>
+        </div></div>
+        <figcaption><strong>Note.</strong> Preview is the rendered nodes. Edit shows the Markdown in the same serif, with the toolbar above the keyboard. Pin, export, and delete are in the overflow.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="direction instrument" id="instrument">
+    <p class="kicker">02</p>
+    <h2>Instrument</h2>
+    <p class="thesis">The note is a tool. Tight grotesk, hard edges, and one red used for the pin and for links. Quote and code run to the edges of the screen so structure stays visible while you scroll. Choose this if Marky should feel fast and exact.</p>
+    <dl class="nodes">
+      <dt>Document title</dt><dd>Grotesk 28, semibold, tight tracking.</dd>
+      <dt>Headings</dt><dd>Black bar on the left. Sizes step down 20, 17, 15.</dd>
+      <dt>Paragraph</dt><dd>16 / 23. Semibold for strong, italic for emphasis.</dd>
+      <dt>Inline code</dt><dd>Mono on a square gray chip.</dd>
+      <dt>Link</dt><dd>Red, no underline, semibold.</dd>
+      <dt>Bullet list</dt><dd>5px black square, tight leading.</dd>
+      <dt>Numbered list</dt><dd>Tabular figures.</dd>
+      <dt>Checklist</dt><dd>Sharp square. Fills black when ticked. Label dims.</dd>
+      <dt>Quote</dt><dd>Edge-to-edge black band, off-white italic.</dd>
+      <dt>Code block</dt><dd>Edge-to-edge near-black, mono, no radius.</dd>
+      <dt>Edit mode</dt><dd>The source switches to mono. The toolbar buttons are outlined squares of the Markdown marks.</dd>
+    </dl>
+    <div class="pair">
+      <figure>
+        <div class="device"><div class="screen">
+          <div class="status"><span>9:41</span><span class="battery" aria-hidden="true"></span></div>
+          <div class="bar">
+            <span class="bar-title">Notes</span>
+            <span class="bar-actions">
+              <button class="icon" type="button" aria-label="Search"></button>
+              <button class="icon" type="button" aria-label="Import a Markdown file"></button>
+            </span>
+          </div>
+          <div class="body list-mount"></div>
+          <button class="fab" type="button" aria-label="New note"></button>
+          <div class="home"><span></span></div>
+        </div></div>
+        <figcaption><strong>Notes list.</strong> One line of title, the time on the right, one line of preview. The pin is a red square. New note is a black square in the thumb zone.</figcaption>
+      </figure>
+      <figure>
+        <div class="device"><div class="screen" data-mode="preview">
+          <div class="status"><span>9:41</span><span class="battery" aria-hidden="true"></span></div>
+          <div class="bar note-bar">
+            <button class="icon" type="button" aria-label="Back"></button>
+            <div class="segment" role="group" aria-label="Mode">
+              <button type="button" data-set-mode="edit">Edit</button>
+              <button type="button" data-set-mode="preview">Preview</button>
+            </div>
+            <button class="icon" type="button" aria-label="Pin, export, or delete"></button>
+          </div>
+          <div class="body">
+            <div class="note-pad">
+              <div class="preview-only note-mount"></div>
+              <div class="edit-only">
+                <p class="title-field">Weekend market</p>
+                <pre class="source"></pre>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar edit-only" aria-label="Formatting"></div>
+          <div class="keyboard edit-only"><span>System keyboard</span><i class="grab"></i></div>
+          <div class="home preview-only"><span></span></div>
+        </div></div>
+        <figcaption><strong>Note.</strong> Headings carry a black bar. Quote and code break out to the screen edge. Edit is monospaced.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="direction field" id="field">
+    <p class="kicker">03</p>
+    <h2>Field</h2>
+    <p class="thesis">The note is something you tap. Rounded rows, a sage action color, and checklists that are real controls with a 44px target. Choose this if lists and ticking boxes matter as much as prose. This is the direction in progress: the <a href="field/index.html">Field design system</a> and its screens.</p>
+    <dl class="nodes">
+      <dt>Document title</dt><dd>Figtree 30, semibold.</dd>
+      <dt>Headings</dt><dd>First and third levels in sage. Second level in ink.</dd>
+      <dt>Paragraph</dt><dd>16.5 / 25. Semibold and italic for the inline marks.</dd>
+      <dt>Inline code</dt><dd>Mono on a rounded sage chip.</dd>
+      <dt>Link</dt><dd>Sage, underlined, semibold.</dd>
+      <dt>Bullet list</dt><dd>Sage markers, looser leading.</dd>
+      <dt>Numbered list</dt><dd>Sage figures.</dd>
+      <dt>Checklist</dt><dd>Full-width rounded row, 44px tall, 22px rounded box.</dd>
+      <dt>Quote</dt><dd>White panel, 14px corners, no rule and no italic.</dd>
+      <dt>Code block</dt><dd>Rounded dark-green panel.</dd>
+      <dt>Edit mode</dt><dd>The source stays in the same sans as the preview. Toolbar keys are white pills.</dd>
+    </dl>
+    <div class="pair">
+      <figure>
+        <div class="device"><div class="screen">
+          <div class="status"><span>9:41</span><span class="battery" aria-hidden="true"></span></div>
+          <div class="body">
+            <div class="list-head">
+              <h2 class="list-title">Notes</h2>
+              <span class="bar-actions">
+                <button class="icon" type="button" aria-label="Search"></button>
+                <button class="icon" type="button" aria-label="Import a Markdown file"></button>
+              </span>
+            </div>
+            <div class="list-mount"></div>
+          </div>
+          <button class="fab" type="button" aria-label="New note"></button>
+          <div class="home"><span></span></div>
+        </div></div>
+        <figcaption><strong>Notes list.</strong> Each note is a white card. The pin is named in sage. New note is a round button.</figcaption>
+      </figure>
+      <figure>
+        <div class="device"><div class="screen" data-mode="preview">
+          <div class="status"><span>9:41</span><span class="battery" aria-hidden="true"></span></div>
+          <div class="bar note-bar">
+            <button class="icon" type="button" aria-label="Back"></button>
+            <div class="segment" role="group" aria-label="Mode">
+              <button type="button" data-set-mode="edit">Edit</button>
+              <button type="button" data-set-mode="preview">Preview</button>
+            </div>
+            <button class="icon" type="button" aria-label="Pin, export, or delete"></button>
+          </div>
+          <div class="body">
+            <div class="note-pad">
+              <div class="preview-only note-mount"></div>
+              <div class="edit-only">
+                <p class="title-field">Weekend market</p>
+                <pre class="source"></pre>
+              </div>
+            </div>
+          </div>
+          <div class="toolbar edit-only" aria-label="Formatting"></div>
+          <div class="keyboard edit-only"><span>System keyboard</span><i class="grab"></i></div>
+          <div class="home preview-only"><span></span></div>
+        </div></div>
+        <figcaption><strong>Note.</strong> Checklists are rows you can tick. Quote and code sit in rounded panels. Edit keeps the sans, so writing and reading feel like one surface.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <p class="footer-note">Not in this pass: search results, empty states, the delete confirmation, the import error, and dark theme. Those follow the direction you pick. Dark theme follows the system in every direction. Tick a checkbox to see the checked state. Nothing here is a separate iOS skin and an Android skin — one phone UI, 390 points wide.</p>
+</div>
+
+<template id="list-rows">
+  <div class="group-label">Pinned</div>
+  <button class="row pinned" type="button">
+    <div class="row-top"><div class="row-title">Packing list</div><div class="row-meta">Yesterday</div></div>
+    <div class="row-preview">Cash, tote, notebook, and the charger that always gets left.</div>
+    <div class="row-meta pin-line">Pinned · Yesterday</div>
+  </button>
+  <div class="group-label">Recent</div>
+  <button class="row" type="button">
+    <div class="row-top"><div class="row-title">Weekend market</div><div class="row-meta">2h ago</div></div>
+    <div class="row-preview">The riverside market opens at eight. Bring the canvas bag.</div>
+    <div class="row-meta pin-line">2h ago</div>
+  </button>
+  <button class="row" type="button">
+    <div class="row-top"><div class="row-title">Camera settings</div><div class="row-meta">Yesterday</div></div>
+    <div class="row-preview">ISO 200 outdoors, f/4 if the light holds through the morning.</div>
+    <div class="row-meta pin-line">Yesterday</div>
+  </button>
+  <button class="row" type="button">
+    <div class="row-top"><div class="row-title">Bread</div><div class="row-meta">Monday</div></div>
+    <div class="row-preview">Start the levain the night before. Bake in a hot pot.</div>
+    <div class="row-meta pin-line">Monday</div>
+  </button>
+</template>
+
+<template id="note-nodes">
+  <p class="doc-title">Weekend market</p>
+  <h1 class="node-h node-h1">Saturday plan</h1>
+  <p class="node-p">The <strong>riverside market</strong> opens at eight. Bring the <em>canvas bag</em>, the <code>list.md</code> from last week, and the <a href="https://example.com/riverside">map</a>.</p>
+  <h2 class="node-h node-h2">Stalls</h2>
+  <ul class="node-ul">
+    <li>Bread from Mara</li>
+    <li>Stone fruit</li>
+  </ul>
+  <h2 class="node-h node-h2">Before leaving</h2>
+  <ol class="node-ol">
+    <li>Charge the camera</li>
+    <li>Leave by 7:40</li>
+  </ol>
+  <h3 class="node-h node-h3">To pack</h3>
+  <ul class="tasks">
+    <li><button type="button" class="task done" aria-pressed="true"><span class="box" aria-hidden="true"></span><span>Cash</span></button></li>
+    <li><button type="button" class="task" aria-pressed="false"><span class="box" aria-hidden="true"></span><span>Notebook</span></button></li>
+  </ul>
+  <h2 class="node-h node-h2">If the weather turns</h2>
+  <blockquote class="node-quote">If it rains, the covered row still has coffee and the book stall.</blockquote>
+  <pre class="node-code"><code>sat 08:00–13:00
+gate B, row 4</code></pre>
+</template>
+
+<script>
+const ICONS = {
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5" stroke-linecap="round"/></svg>',
+  import: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4.5v9" stroke-linecap="round"/><path d="M8.2 10.2 12 14l3.8-3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke-linecap="round"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>'
+};
+
+const TOOLS = [
+  ["H", "Heading"],
+  ["B", "Bold"],
+  ["I", "Italic"],
+  ["•", "List"],
+  ["☑", "Checklist"],
+  ["”", "Quote"],
+  ["&lt;/&gt;", "Code block"],
+  ["↗", "Link"]
+];
+
+const SOURCE = `# Saturday plan
+
+The **riverside market** opens at eight. Bring the *canvas bag*, the \`list.md\` from last week, and the [map](https://example.com/riverside).
+
+## Stalls
+
+- Bread from Mara
+- Stone fruit
+
+## Before leaving
+
+1. Charge the camera
+2. Leave by 7:40
+
+### To pack
+
+- [x] Cash
+- [ ] Notebook
+
+## If the weather turns
+
+> If it rains, the covered row still has coffee and the book stall.
+
+\`\`\`
+sat 08:00–13:00
+gate B, row 4
+\`\`\`
+`;
+
+const listHTML = document.getElementById("list-rows").innerHTML;
+const noteHTML = document.getElementById("note-nodes").innerHTML;
+document.querySelectorAll(".list-mount").forEach((el) => { el.innerHTML = listHTML; });
+document.querySelectorAll(".note-mount").forEach((el) => { el.innerHTML = noteHTML; });
+document.querySelectorAll(".source").forEach((el) => { el.textContent = SOURCE; });
+document.querySelectorAll(".toolbar").forEach((bar) => {
+  bar.innerHTML = TOOLS.map(([glyph, name]) =>
+    `<button type="button" aria-label="${name}">${glyph}</button>`
+  ).join("");
+});
+
+document.querySelectorAll("[data-icon]").forEach(() => {});
+document.querySelectorAll(".icon[aria-label='Search']").forEach((el) => { el.innerHTML = ICONS.search; });
+document.querySelectorAll(".icon[aria-label='Import a Markdown file']").forEach((el) => { el.innerHTML = ICONS.import; });
+document.querySelectorAll(".icon[aria-label='Back']").forEach((el) => { el.innerHTML = ICONS.back; });
+document.querySelectorAll(".icon[aria-label='Pin, export, or delete']").forEach((el) => { el.innerHTML = ICONS.more; });
+document.querySelectorAll(".fab").forEach((el) => { el.innerHTML = ICONS.plus; });
+
+document.addEventListener("click", (event) => {
+  const modeBtn = event.target.closest("[data-set-mode]");
+  if (modeBtn) {
+    modeBtn.closest(".screen").dataset.mode = modeBtn.dataset.setMode;
+    return;
+  }
+  const task = event.target.closest(".task");
+  if (task) {
+    task.classList.toggle("done");
+    task.setAttribute("aria-pressed", task.classList.contains("done") ? "true" : "false");
+    return;
+  }
+  const link = event.target.closest(".node-p a");
+  if (link) event.preventDefault();
+});
+
+/* Instrument keeps the time on the title row. Editorial and Field use the line under the preview. */
+document.querySelectorAll(".editorial .row-top .row-meta, .field .row-top .row-meta").forEach((el) => el.remove());
+document.querySelectorAll(".instrument .pin-line").forEach((el) => el.remove());
+</script>
+</body>
+</html>
