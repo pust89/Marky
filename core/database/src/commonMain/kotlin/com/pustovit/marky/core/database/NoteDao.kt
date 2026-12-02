@@ -32,7 +32,7 @@ abstract class NoteDao {
             updatedAtEpochMillis DESC
         """,
     )
-    internal abstract fun observeSearchByPattern(pattern: String): Flow<List<NoteEntity>>
+    protected abstract fun observeSearchByPattern(pattern: String): Flow<List<NoteEntity>>
 
     fun observeSearch(query: String): Flow<List<NoteEntity>> {
         return observeSearchByPattern(toSqlContainsPattern(query))

@@ -10,20 +10,50 @@ import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
+import com.pustovit.marky.core.domain.DataError
+import com.pustovit.marky.core.domain.EmptyResult
+import com.pustovit.marky.core.domain.Note
+import com.pustovit.marky.core.domain.Result
+import com.pustovit.marky.feature.notes.domain.NoteLocalDataSource
 import marky.composeapp.generated.resources.Res
 import marky.composeapp.generated.resources.compose_multiplatform
+import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.koinInject
+
+private val demoNote = Note(
+    id = "demo",
+    title = "Demo note",
+    text = "Stored with Room.",
+    pinned = false,
+    updatedAtEpochMillis = 0L,
+)
 
 @Composable
-@Preview
 fun App() {
+    App(notes = koinInject())
+}
+
+@Composable
+fun App(notes: NoteLocalDataSource) {
     MaterialTheme {
         var showContent by remember { mutableStateOf(false) }
+        var storedTitle by remember { mutableStateOf<String?>(null) }
+        LaunchedEffect(notes) {
+            notes.upsert(demoNote)
+            storedTitle = when (val result = notes.getNotes()) {
+                is Result.Success -> result.data.firstOrNull { it.id == demoNote.id }?.title
+                is Result.Error -> null
+            }
+        }
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
@@ -33,6 +63,9 @@ fun App() {
         ) {
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
+            }
+            storedTitle?.let { title ->
+                Text(title)
             }
             AnimatedVisibility(showContent) {
                 val greeting = remember { Greeting().greet() }
@@ -45,5 +78,22 @@ fun App() {
                 }
             }
         }
+    }
+}
+
+@Preview
+@Composable
+fun AppPreview() {
+    val notes = remember { PreviewNoteDataSource() }
+    App(notes)
+}
+
+private class PreviewNoteDataSource : NoteLocalDataSource {
+    override suspend fun getNotes(): Result<List<Note>, DataError.Local> {
+        return Result.Success(listOf(demoNote))
+    }
+
+    override suspend fun upsert(note: Note): EmptyResult<DataError.Local> {
+        return Result.Success(Unit)
     }
 }
