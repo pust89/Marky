@@ -39,6 +39,8 @@ data class FieldColors(
     val segmentInk: Color,
     val keyboard: Color,
     val keyboardLabel: Color,
+    val shadowMenu: Color,
+    val shadowFab: Color,
 ) {
     companion object {
         val Light = FieldColors(
@@ -75,6 +77,8 @@ data class FieldColors(
             segmentInk = Color(0xFF17211C),
             keyboard = Color(0xFFD5DDD8),
             keyboardLabel = Color(0xFF3E5148),
+            shadowMenu = Color(0xFF101614).copy(alpha = 0.16f),
+            shadowFab = Color(0xFF1F6B52).copy(alpha = 0.28f),
         )
 
         val Dark = FieldColors(
@@ -111,6 +115,8 @@ data class FieldColors(
             segmentInk = Color(0xFF17211C),
             keyboard = Color(0xFF1A2420),
             keyboardLabel = Color(0xFFA8B8B0),
+            shadowMenu = Color.Black.copy(alpha = 0.45f),
+            shadowFab = Color.Black.copy(alpha = 0.45f),
         )
     }
 }
