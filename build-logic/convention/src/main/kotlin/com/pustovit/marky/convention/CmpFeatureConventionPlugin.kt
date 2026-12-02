@@ -23,6 +23,10 @@ class CmpFeatureConventionPlugin : Plugin<Project> {
                 "commonMainImplementation",
                 catalog.findLibrary("androidx-lifecycle-runtimeCompose").get(),
             )
+            dependencies.add(
+                "commonMainImplementation",
+                catalog.findLibrary("androidx-navigation-compose").get(),
+            )
         }
     }
 }
