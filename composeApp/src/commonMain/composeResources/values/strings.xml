@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">Cancel</string>
+    <string name="cd_search">Search</string>
+    <string name="pin">Pin</string>
+    <string name="export">Export</string>
+    <string name="delete">Delete</string>
+    <string name="search_notes">Search notes</string>
+    <string name="title_placeholder">Title</string>
+    <string name="note_title">Weekend market</string>
+    <string name="note_preview">The riverside market opens at eight. Bring the canvas bag.</string>
+    <string name="note_meta">2h ago</string>
+    <string name="check_notebook">Notebook</string>
+    <string name="check_cash">Cash</string>
+    <string name="snackbar_import_failed">Couldn’t import that file.</string>
+    <string name="delete_title">Delete “Weekend market”?</string>
+    <string name="delete_body">This can’t be undone.</string>
+    <string name="empty_title">No notes yet</string>
+    <string name="empty_body">Write something, or import a Markdown file.</string>
+    <string name="md_h1">Saturday plan</string>
+    <string name="md_plain_before">The </string>
+    <string name="md_strong">riverside market</string>
+    <string name="md_plain_mid"> opens at eight. Bring the </string>
+    <string name="md_em">canvas bag</string>
+    <string name="md_plain_code">, the </string>
+    <string name="md_code">list.md</string>
+    <string name="md_plain_link"> from last week, and the </string>
+    <string name="md_link">map</string>
+    <string name="md_link_url">https://example.com/riverside</string>
+    <string name="md_plain_end">.</string>
+    <string name="md_h2_stalls">Stalls</string>
+    <string name="md_bread">Bread from Mara</string>
+    <string name="md_fruit">Stone fruit</string>
+    <string name="md_h2_leaving">Before leaving</string>
+    <string name="md_camera">Charge the camera</string>
+    <string name="md_leave">Leave by 7:40</string>
+    <string name="md_h3">To pack</string>
+    <string name="md_h2_weather">If the weather turns</string>
+    <string name="md_quote">If it rains, the covered row still has coffee and the book stall.</string>
+    <string name="md_code_block">sat 08:00–13:00
+gate B, row 4</string>
+</resources>
