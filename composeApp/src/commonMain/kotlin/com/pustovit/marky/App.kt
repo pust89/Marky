@@ -14,9 +14,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.pustovit.marky.core.designsystem.component.Button as DesignButton
+import com.pustovit.marky.core.designsystem.theme.FieldTheme
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 import marky.composeapp.generated.resources.Res
+import marky.composeapp.generated.resources.cancel
 import marky.composeapp.generated.resources.compose_multiplatform
 
 @Composable
@@ -33,6 +37,12 @@ fun App() {
         ) {
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
+            }
+            FieldTheme {
+                DesignButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = {},
+                )
             }
             AnimatedVisibility(showContent) {
                 val greeting = remember { Greeting().greet() }
