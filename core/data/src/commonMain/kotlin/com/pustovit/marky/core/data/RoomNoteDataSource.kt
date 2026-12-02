@@ -1,11 +1,11 @@
-package com.pustovit.marky.feature.notes.data
+package com.pustovit.marky.core.data
 
 import com.pustovit.marky.core.database.NoteDao
 import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.EmptyResult
 import com.pustovit.marky.core.domain.Note
+import com.pustovit.marky.core.domain.NoteLocalDataSource
 import com.pustovit.marky.core.domain.Result
-import com.pustovit.marky.feature.notes.domain.NoteLocalDataSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 

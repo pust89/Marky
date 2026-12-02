@@ -23,7 +23,7 @@ import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.EmptyResult
 import com.pustovit.marky.core.domain.Note
 import com.pustovit.marky.core.domain.Result
-import com.pustovit.marky.feature.notes.domain.NoteLocalDataSource
+import com.pustovit.marky.core.domain.NoteLocalDataSource
 import marky.composeapp.generated.resources.Res
 import marky.composeapp.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource

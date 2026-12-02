@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.data
+package com.pustovit.marky.core.data
 
 import com.pustovit.marky.core.database.NoteEntity
 import com.pustovit.marky.core.domain.Note
