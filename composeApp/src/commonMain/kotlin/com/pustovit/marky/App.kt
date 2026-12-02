@@ -24,6 +24,9 @@ import com.pustovit.marky.core.domain.EmptyResult
 import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.domain.Result
 import com.pustovit.marky.core.domain.note.NoteLocalDataSource
+import com.pustovit.marky.core.files.FilePickError
+import com.pustovit.marky.core.files.FileType
+import com.pustovit.marky.core.files.rememberFilePicker
 import marky.composeapp.generated.resources.Res
 import marky.composeapp.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource
@@ -47,6 +50,23 @@ fun App(notes: NoteLocalDataSource) {
     MaterialTheme {
         var showContent by remember { mutableStateOf(false) }
         var storedTitle by remember { mutableStateOf<String?>(null) }
+        var pickedName by remember { mutableStateOf<String?>(null) }
+        var pickedText by remember { mutableStateOf<String?>(null) }
+        var pickError by remember { mutableStateOf<FilePickError?>(null) }
+        val filePicker = rememberFilePicker(type = FileType.Markdown) { result ->
+            when (result) {
+                is Result.Success -> {
+                    pickedName = result.data.name
+                    pickedText = result.data.bytes.decodeToString()
+                    pickError = null
+                }
+                is Result.Error -> {
+                    pickedName = null
+                    pickedText = null
+                    pickError = result.error
+                }
+            }
+        }
         LaunchedEffect(notes) {
             notes.upsert(demoNote)
             storedTitle = when (val result = notes.getNotes()) {
@@ -64,8 +84,20 @@ fun App(notes: NoteLocalDataSource) {
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
             }
+            Button(onClick = { filePicker.launch() }) {
+                Text("Pick a file")
+            }
             storedTitle?.let { title ->
                 Text(title)
+            }
+            pickedName?.let { name ->
+                Text(name)
+            }
+            pickedText?.takeIf { it.isNotEmpty() }?.let { text ->
+                Text(text)
+            }
+            pickError?.let { error ->
+                Text(error.message())
             }
             AnimatedVisibility(showContent) {
                 val greeting = remember { Greeting().greet() }
@@ -86,6 +118,13 @@ fun App(notes: NoteLocalDataSource) {
 fun AppPreview() {
     val notes = remember { PreviewNoteDataSource() }
     App(notes)
+}
+
+private fun FilePickError.message(): String {
+    return when (this) {
+        FilePickError.Unavailable -> "Couldn't open the file picker"
+        FilePickError.ReadFailed -> "Couldn't read the file"
+    }
 }
 
 private class PreviewNoteDataSource : NoteLocalDataSource {
