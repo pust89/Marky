@@ -26,7 +26,7 @@ fun App() {
             )
             searchGraph(
                 navController = navController,
-                onNavigateToNote = { navController.navigate(NoteRoute) },
+                onNavigateToNote = { navController.navigate(NoteRoute(noteId = "")) },
                 onNavigateToNoteList = {
                     navController.popBackStack(NoteListRoute, inclusive = false)
                 },

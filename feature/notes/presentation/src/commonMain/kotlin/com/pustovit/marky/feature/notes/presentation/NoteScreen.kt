@@ -26,6 +26,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun NoteScreen(
+    noteId: String,
     onBackClick: () -> Unit,
     onNoteListClick: () -> Unit,
     onSearchClick: () -> Unit,
@@ -65,7 +66,7 @@ fun NoteScreen(
 @Composable
 private fun NoteScreenPreview() {
     FieldTheme {
-        NoteScreen(onBackClick = {}, onNoteListClick = {}, onSearchClick = {})
+        NoteScreen(noteId = "", onBackClick = {}, onNoteListClick = {}, onSearchClick = {})
     }
 }
 
@@ -73,6 +74,6 @@ private fun NoteScreenPreview() {
 @Composable
 private fun NoteScreenDarkPreview() {
     FieldTheme(darkTheme = true) {
-        NoteScreen(onBackClick = {}, onNoteListClick = {}, onSearchClick = {})
+        NoteScreen(noteId = "", onBackClick = {}, onNoteListClick = {}, onSearchClick = {})
     }
 }

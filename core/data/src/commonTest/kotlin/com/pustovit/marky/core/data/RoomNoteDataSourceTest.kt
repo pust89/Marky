@@ -12,10 +12,35 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 
 class RoomNoteDataSourceTest {
+
+    @Test
+    fun `observeNotes emits stored notes`() = runTest {
+        val notes = listOf(note(id = "1", title = "Weekend market", text = "Bring the bag"))
+        val source = RoomNoteDataSource(FakeNoteDao(notes.map { it.toEntity() }))
+
+        assertEquals(Result.Success(notes), source.observeNotes().first())
+    }
+
+    @Test
+    fun `observeNotes maps a database failure to unknown`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao(error = IllegalStateException("disk")))
+
+        assertEquals(Result.Error(DataError.Local.UNKNOWN), source.observeNotes().first())
+    }
+
+    @Test
+    fun `observeNotes rethrows cancellation`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao(error = CancellationException("cancelled")))
+
+        assertFailsWith<CancellationException> {
+            source.observeNotes().first()
+        }
+    }
 
     @Test
     fun `getNotes returns an empty list`() = runTest {
