@@ -6,6 +6,8 @@ plugins {
 dependencies {
     compileOnly(libs.android.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
+    compileOnly(libs.ksp.gradlePlugin)
+    compileOnly(libs.androidx.room.gradlePlugin)
 }
 
 java {
@@ -38,6 +40,10 @@ gradlePlugin {
         register("cmpFeature") {
             id = "com.pustovit.marky.convention.cmp.feature"
             implementationClass = "com.pustovit.marky.convention.CmpFeatureConventionPlugin"
+        }
+        register("room") {
+            id = "com.pustovit.marky.convention.room"
+            implementationClass = "com.pustovit.marky.convention.RoomConventionPlugin"
         }
     }
 }

@@ -6,6 +6,8 @@ plugins {
 dependencies {
     implementation(projects.composeApp)
 
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
