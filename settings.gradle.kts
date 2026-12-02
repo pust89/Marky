@@ -1,6 +1,8 @@
 rootProject.name = "Marky"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             mavenContent {
@@ -27,5 +29,17 @@ dependencyResolutionManagement {
     }
 }
 
+include(":composeApp")
 include(":androidApp")
-include(":shared")
+include(":core:domain")
+include(":core:data")
+include(":core:database")
+include(":core:files")
+include(":core:presentation")
+include(":core:designsystem")
+include(":feature:notes:domain")
+include(":feature:notes:data")
+include(":feature:notes:presentation")
+include(":feature:search:domain")
+include(":feature:search:data")
+include(":feature:search:presentation")
