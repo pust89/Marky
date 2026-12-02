@@ -5,7 +5,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.pustovit.marky.core.designsystem.theme.FieldTheme
-import com.pustovit.marky.feature.notes.presentation.navigation.NoteListRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.NoteRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.NotesGraphRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.notesGraph
@@ -26,10 +25,7 @@ fun App() {
             )
             searchGraph(
                 navController = navController,
-                onNavigateToNote = { navController.navigate(NoteRoute(noteId = "")) },
-                onNavigateToNoteList = {
-                    navController.popBackStack(NoteListRoute, inclusive = false)
-                },
+                onNavigateToNote = { noteId -> navController.navigate(NoteRoute(noteId)) },
             )
         }
     }

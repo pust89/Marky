@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.Flow
 interface NoteLocalDataSource {
     fun observeNotes(): Flow<Result<List<Note>, DataError.Local>>
 
+    fun observeSearch(query: String): Flow<Result<List<Note>, DataError.Local>>
+
     suspend fun getNotes(): Result<List<Note>, DataError.Local>
 
     suspend fun upsert(note: Note): EmptyResult<DataError.Local>

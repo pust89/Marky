@@ -4,7 +4,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
-import com.pustovit.marky.feature.search.presentation.SearchScreen
+import com.pustovit.marky.feature.search.presentation.SearchRoot
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -15,15 +15,13 @@ data object SearchRoute
 
 fun NavGraphBuilder.searchGraph(
     navController: NavController,
-    onNavigateToNote: () -> Unit,
-    onNavigateToNoteList: () -> Unit,
+    onNavigateToNote: (String) -> Unit,
 ) {
     navigation<SearchGraphRoute>(startDestination = SearchRoute) {
         composable<SearchRoute> {
-            SearchScreen(
+            SearchRoot(
                 onBackClick = { navController.popBackStack() },
                 onNoteClick = onNavigateToNote,
-                onNoteListClick = onNavigateToNoteList,
             )
         }
     }

@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 class RoomNoteDataSource(
@@ -26,6 +27,20 @@ class RoomNoteDataSource(
     }.catch { error ->
         if (error is CancellationException) throw error
         emit(Result.Error(DataError.Local.UNKNOWN))
+    }
+
+    override fun observeSearch(query: String): Flow<Result<List<Note>, DataError.Local>> {
+        if (query.isBlank()) return flowOf(Result.Success(emptyList()))
+        return flow<Result<List<Note>, DataError.Local>> {
+            emitAll(
+                dao.observeSearch(query).map { notes ->
+                    Result.Success(notes.map { it.toNote() })
+                },
+            )
+        }.catch { error ->
+            if (error is CancellationException) throw error
+            emit(Result.Error(DataError.Local.UNKNOWN))
+        }
     }
 
     override suspend fun getNotes(): Result<List<Note>, DataError.Local> {
