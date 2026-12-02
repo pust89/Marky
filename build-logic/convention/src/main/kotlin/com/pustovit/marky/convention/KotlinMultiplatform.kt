@@ -7,8 +7,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 internal fun Project.configureKotlinMultiplatform() {
-    val compileSdk = libs.findVersion("android-compileSdk").get().toString().toInt()
-    val minSdk = libs.findVersion("android-minSdk").get().toString().toInt()
+    val compileSdk = libs.findVersion("projectCompileSdkVersion").get().toString().toInt()
+    val minSdk = libs.findVersion("projectMinSdkVersion").get().toString().toInt()
     val namespace = pathToPackageName()
     val frameworkName = pathToFrameworkName()
 

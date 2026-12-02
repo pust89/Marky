@@ -13,9 +13,9 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             pluginManager.apply("com.android.application")
 
             val catalog = libs
-            val compileSdk = catalog.findVersion("android-compileSdk").get().toString().toInt()
-            val minSdk = catalog.findVersion("android-minSdk").get().toString().toInt()
-            val targetSdk = catalog.findVersion("android-targetSdk").get().toString().toInt()
+            val compileSdk = catalog.findVersion("projectCompileSdkVersion").get().toString().toInt()
+            val minSdk = catalog.findVersion("projectMinSdkVersion").get().toString().toInt()
+            val targetSdk = catalog.findVersion("projectTargetSdkVersion").get().toString().toInt()
             val applicationId = catalog.findVersion("projectApplicationId").get().toString()
             val versionCode = catalog.findVersion("projectVersionCode").get().toString().toInt()
             val versionName = catalog.findVersion("projectVersionName").get().toString()
