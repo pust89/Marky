@@ -1,9 +1,10 @@
 package com.pustovit.marky.core.data
 
+import com.pustovit.marky.core.data.note.RoomNoteDataSource
 import com.pustovit.marky.core.database.NoteDao
 import com.pustovit.marky.core.database.NoteEntity
 import com.pustovit.marky.core.domain.DataError
-import com.pustovit.marky.core.domain.Note
+import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.domain.Result
 import kotlin.test.Test
 import kotlin.test.assertEquals

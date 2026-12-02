@@ -1,4 +1,4 @@
-package com.pustovit.marky.core.domain
+package com.pustovit.marky.core.domain.note
 
 data class Note(
     val id: String,

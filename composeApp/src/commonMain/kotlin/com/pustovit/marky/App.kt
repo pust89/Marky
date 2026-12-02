@@ -21,9 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.EmptyResult
-import com.pustovit.marky.core.domain.Note
+import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.domain.Result
-import com.pustovit.marky.core.domain.NoteLocalDataSource
+import com.pustovit.marky.core.domain.note.NoteLocalDataSource
 import marky.composeapp.generated.resources.Res
 import marky.composeapp.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource
