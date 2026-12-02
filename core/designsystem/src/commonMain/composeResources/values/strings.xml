@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit">Edit</string>
+    <string name="preview">Preview</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="cd_new_note">New note</string>
+    <string name="cd_heading">Heading</string>
+    <string name="cd_bold">Bold</string>
+    <string name="cd_italic">Italic</string>
+    <string name="cd_list">List</string>
+    <string name="cd_checklist">Checklist</string>
+    <string name="cd_quote">Quote</string>
+    <string name="cd_code_block">Code block</string>
+    <string name="cd_link">Link</string>
+    <string name="format_heading">H</string>
+    <string name="format_bold">B</string>
+    <string name="format_italic">I</string>
+    <string name="format_list">•</string>
+    <string name="format_checklist">☑</string>
+    <string name="format_quote">”</string>
+    <string name="format_code">&lt;/&gt;</string>
+    <string name="format_link">↗</string>
+</resources>
