@@ -832,7 +832,6 @@ convention-cmp-library = { id = "com.<company>.convention.cmp.library", version 
 convention-cmp-feature = { id = "com.<company>.convention.cmp.feature", version = "unspecified" }
 convention-cmp-application = { id = "com.<company>.convention.cmp.application", version = "unspecified" }
 convention-android-application = { id = "com.<company>.convention.android.application", version = "unspecified" }
-convention-android-application-compose = { id = "com.<company>.convention.android.application.compose", version = "unspecified" }
 convention-buildkonfig = { id = "com.<company>.convention.buildkonfig", version = "unspecified" }
 convention-room = { id = "com.<company>.convention.room", version = "unspecified" }
 ```

@@ -97,5 +97,4 @@ convention-cmp-application = { id = "com.pustovit.marky.convention.cmp.applicati
 convention-cmp-feature = { id = "com.pustovit.marky.convention.cmp.feature", version = "unspecified" }
 convention-cmp-library = { id = "com.pustovit.marky.convention.cmp.library", version = "unspecified" }
 convention-kmp-library = { id = "com.pustovit.marky.convention.kmp.library", version = "unspecified" }
-convention-android-application-compose = { id = "com.pustovit.marky.convention.android.application.compose", version = "unspecified" }
 convention-room = { id = "com.pustovit.marky.convention.room", version = "unspecified" }
