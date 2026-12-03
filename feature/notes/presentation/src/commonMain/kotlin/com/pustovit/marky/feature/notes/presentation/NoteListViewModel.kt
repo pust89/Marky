@@ -19,17 +19,19 @@ class NoteListViewModel(
 
     init {
         viewModelScope.launch {
-            repository.observeNotes().collect { result ->
-                when (result) {
-                    is Result.Success -> _state.update { current ->
-                        result.data.toNoteListState(
-                            nowEpochMillis = clock.now().toEpochMilliseconds(),
-                            importError = current.importError,
-                        )
+            repository.observeNotes()
+                .collect { result ->
+                    when (result) {
+                        is Result.Success -> _state.update { current ->
+                            result.data.toNoteListState(
+                                nowEpochMillis = clock.now().toEpochMilliseconds(),
+                                importError = current.importError,
+                            )
+                        }
+
+                        is Result.Error -> Unit
                     }
-                    is Result.Error -> Unit
                 }
-            }
         }
     }
 }

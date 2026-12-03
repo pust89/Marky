@@ -12,20 +12,22 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CancellationException
 
 class RoomNoteDataSource(
     private val dao: NoteDao,
 ) : NoteLocalDataSource {
-    //    override fun observeNotes(): Flow<Result<List<Note>, DataError.Local>> = flow<Result<List<Note>, DataError.Local>> {
-    //        emitAll(
-    //            dao.observeNotes().map { notes ->
-    //                Result.Success(notes.map { it.toNote() })
-    //            },
-    //        )
-    //    }.catch { error ->
-    //        if (error is CancellationException) throw error
-    //        emit(Result.Error(DataError.Local.UNKNOWN))
-    //    }
+//        override fun observeNotes(): Flow<Result<List<Note>, DataError.Local>> = flow<Result<List<Note>, DataError.Local>> {
+//            emitAll(
+//                dao.observeNotes().map { notes ->
+//                    Result.Success(notes.map { it.toNote() })
+//                },
+//            )
+//        }.catch { error ->
+//            if (error is CancellationException) throw error
+//            emit(Result.Error(DataError.Local.UNKNOWN))
+//        }
     //
     //    override fun observeSearch(query: String): Flow<Result<List<Note>, DataError.Local>> {
     //        if (query.isBlank()) return flowOf(Result.Success(emptyList()))
