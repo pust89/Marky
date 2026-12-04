@@ -61,6 +61,60 @@ class NoteMarkdownTest {
     }
 
     @Test
+    fun `a single line break between inline marks becomes two paragraphs`() {
+        assertThat(parseNoteMarkdown("**bold**\n*italic*")).containsExactly(
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Strong("bold"))),
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Emphasis("italic"))),
+        )
+    }
+
+    @Test
+    fun `marks written on one line stay in one paragraph`() {
+        val paragraph = parseNoteMarkdown("**bold***italic*").single() as MarkdownBlock.Paragraph
+        assertThat(paragraph.inlines).containsExactly(
+            MarkdownInline.Strong("bold"),
+            MarkdownInline.Emphasis("italic"),
+        )
+    }
+
+    @Test
+    fun `a line break keeps text on both sides and does not slice an emoji`() {
+        assertThat(parseNoteMarkdown("See the\n**bold** day")).containsExactly(
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain("See the"))),
+            MarkdownBlock.Paragraph(
+                listOf(MarkdownInline.Strong("bold"), MarkdownInline.Plain(" day")),
+            ),
+        )
+        assertThat(parseNoteMarkdown("👍🏽\nnext")).containsExactly(
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain("👍🏽"))),
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain("next"))),
+        )
+        val family = parseNoteMarkdown("👨‍👩‍👧‍👦\nnext")
+        assertThat((family[0] as MarkdownBlock.Paragraph).inlines)
+            .containsExactly(MarkdownInline.Plain("👨‍👩‍👧‍👦"))
+    }
+
+    @Test
+    fun `a trailing or blank source line does not add an empty paragraph`() {
+        assertThat(parseNoteMarkdown("hello\n")).containsExactly(
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain("hello"))),
+        )
+        assertThat(parseNoteMarkdown("a\n \nb")).containsExactly(
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain("a"))),
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain("b"))),
+        )
+    }
+
+    @Test
+    fun `a blank line still splits paragraphs`() {
+        val blocks = parseNoteMarkdown("**bold**\n\n*italic*")
+        assertThat(blocks).containsExactly(
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Strong("bold"))),
+            MarkdownBlock.Paragraph(listOf(MarkdownInline.Emphasis("italic"))),
+        )
+    }
+
+    @Test
     fun `entities in a paragraph are decoded`() {
         val paragraph = parseNoteMarkdown("AT&amp;T").single() as MarkdownBlock.Paragraph
         assertThat(paragraph.inlines).containsExactly(MarkdownInline.Plain("AT&T"))

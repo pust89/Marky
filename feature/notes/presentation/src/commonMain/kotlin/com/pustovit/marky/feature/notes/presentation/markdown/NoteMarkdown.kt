@@ -113,17 +113,35 @@ private class Reader(private val source: String) {
     }
 
     private fun paragraph(node: ASTNode): List<MarkdownBlock> {
-        val inlines = inlines(node.children).mergePlain()
-        if (inlines.isEmpty() || inlines.all { it is MarkdownInline.Plain && it.text.isBlank() }) {
-            return emptyList()
-        }
-        return listOf(MarkdownBlock.Paragraph(inlines))
+        return paragraphBlocks(inlines(node.children).mergePlain())
     }
 
     private fun paragraphFrom(text: String): List<MarkdownBlock> {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return emptyList()
-        return listOf(MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain(trimmed))))
+        return paragraphBlocks(listOf(MarkdownInline.Plain(trimmed)))
+    }
+
+    private fun paragraphBlocks(inlines: List<MarkdownInline>): List<MarkdownBlock> {
+        if (inlines.isEmpty()) return emptyList()
+        val blocks = ArrayList<MarkdownBlock>()
+        val line = ArrayList<MarkdownInline>()
+        fun flush() {
+            val content = line.filterNot { it is MarkdownInline.Plain && it.text.isEmpty() }
+            if (content.any { it.visible().isNotBlank() }) {
+                blocks += MarkdownBlock.Paragraph(content)
+            }
+            line.clear()
+        }
+        for (inline in inlines) {
+            val parts = inline.splitOnNewlines()
+            parts.forEachIndexed { index, part ->
+                if (part.visible().isNotEmpty()) line += part
+                if (index < parts.lastIndex) flush()
+            }
+        }
+        flush()
+        return blocks
     }
 
     private fun list(node: ASTNode, numbered: Boolean): List<MarkdownBlock> {
@@ -241,8 +259,9 @@ private class Reader(private val source: String) {
             MarkdownTokenTypes.COLON,
             MarkdownTokenTypes.EXCLAMATION_MARK,
             -> listOf(MarkdownInline.Plain(decode(node.text())))
-            MarkdownTokenTypes.EOL -> listOf(MarkdownInline.Plain(" "))
-            MarkdownTokenTypes.HARD_LINE_BREAK -> listOf(MarkdownInline.Plain("\n"))
+            MarkdownTokenTypes.EOL,
+            MarkdownTokenTypes.HARD_LINE_BREAK,
+            -> listOf(MarkdownInline.Plain("\n"))
             MarkdownElementTypes.EMPH -> listOf(MarkdownInline.Emphasis(plain(node)))
             MarkdownElementTypes.STRONG -> listOf(MarkdownInline.Strong(plain(node)))
             MarkdownElementTypes.CODE_SPAN -> listOf(MarkdownInline.Code(codeSpan(node)))
@@ -351,6 +370,20 @@ private fun MarkdownInline.visible(): String = when (this) {
     is MarkdownInline.Emphasis -> text
     is MarkdownInline.Code -> text
     is MarkdownInline.Link -> text
+}
+
+private fun MarkdownInline.splitOnNewlines(): List<MarkdownInline> {
+    val raw = visible()
+    if ('\n' !in raw) return listOf(this)
+    return raw.split('\n').map { part ->
+        when (this) {
+            is MarkdownInline.Plain -> MarkdownInline.Plain(part)
+            is MarkdownInline.Strong -> MarkdownInline.Strong(part)
+            is MarkdownInline.Emphasis -> MarkdownInline.Emphasis(part)
+            is MarkdownInline.Code -> MarkdownInline.Code(part)
+            is MarkdownInline.Link -> MarkdownInline.Link(part, url)
+        }
+    }
 }
 
 private fun List<MarkdownInline>.mergePlain(): List<MarkdownInline> {

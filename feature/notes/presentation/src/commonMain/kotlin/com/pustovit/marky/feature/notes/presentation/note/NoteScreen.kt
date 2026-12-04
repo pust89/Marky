@@ -326,6 +326,30 @@ internal fun NoteMarkdownBlocks(
     }
 }
 
+@Preview(name = "Line break between marks")
+@Composable
+private fun NoteMarkdownLineBreakPreview() {
+    FieldTheme {
+        NoteMarkdownBlocks(
+            blocks = parseNoteMarkdown("# title\n**bold**\n*italic*\n- dash"),
+            onLinkClick = {},
+            onCheckToggle = {},
+        )
+    }
+}
+
+@Preview(name = "Line break between marks, dark")
+@Composable
+private fun NoteMarkdownLineBreakDarkPreview() {
+    FieldTheme(darkTheme = true) {
+        NoteMarkdownBlocks(
+            blocks = parseNoteMarkdown("# title\n**bold**\n*italic*\n- dash"),
+            onLinkClick = {},
+            onCheckToggle = {},
+        )
+    }
+}
+
 @Composable
 private fun NoteEditor(
     title: String,
