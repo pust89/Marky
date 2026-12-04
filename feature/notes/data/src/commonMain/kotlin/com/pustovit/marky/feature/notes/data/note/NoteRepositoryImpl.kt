@@ -1,11 +1,11 @@
-package com.pustovit.marky.feature.notes.data
+package com.pustovit.marky.feature.notes.data.note
 
 import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.EmptyResult
 import com.pustovit.marky.core.domain.Result
 import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.domain.note.NoteLocalDataSource
-import com.pustovit.marky.feature.notes.domain.NoteRepository
+import com.pustovit.marky.feature.notes.domain.note.NoteRepository
 import kotlinx.coroutines.flow.Flow
 
 class NoteRepositoryImpl(

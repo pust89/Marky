@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.notelist
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -27,6 +27,7 @@ import com.pustovit.marky.core.designsystem.component.IconButton
 import com.pustovit.marky.core.designsystem.component.MarkdownInline
 import com.pustovit.marky.core.designsystem.component.NoteCard
 import com.pustovit.marky.feature.notes.presentation.markdown.MarkdownBlock
+import com.pustovit.marky.feature.notes.presentation.note.NoteMarkdownBlocks
 import com.pustovit.marky.core.designsystem.component.Snackbar
 import com.pustovit.marky.core.designsystem.theme.FieldTheme
 import com.pustovit.marky.core.designsystem.theme.FieldTypography

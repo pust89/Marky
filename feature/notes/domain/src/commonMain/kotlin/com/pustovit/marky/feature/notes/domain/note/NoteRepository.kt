@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.domain
+package com.pustovit.marky.feature.notes.domain.note
 
 import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.EmptyResult

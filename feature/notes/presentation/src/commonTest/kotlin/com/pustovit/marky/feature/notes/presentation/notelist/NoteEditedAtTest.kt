@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.notelist
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo

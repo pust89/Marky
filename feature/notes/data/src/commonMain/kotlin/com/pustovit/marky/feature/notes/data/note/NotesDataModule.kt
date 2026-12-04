@@ -1,6 +1,6 @@
-package com.pustovit.marky.feature.notes.data
+package com.pustovit.marky.feature.notes.data.note
 
-import com.pustovit.marky.feature.notes.domain.NoteRepository
+import com.pustovit.marky.feature.notes.domain.note.NoteRepository
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module

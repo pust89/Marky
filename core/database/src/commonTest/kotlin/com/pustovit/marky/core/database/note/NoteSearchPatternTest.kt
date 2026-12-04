@@ -1,4 +1,4 @@
-package com.pustovit.marky.core.database
+package com.pustovit.marky.core.database.note
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

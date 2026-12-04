@@ -2,7 +2,7 @@ package com.pustovit.marky.core.data.note
 
 import com.pustovit.marky.core.data.utill.safeDbCall
 import com.pustovit.marky.core.data.utill.safeDbFlow
-import com.pustovit.marky.core.database.NoteDao
+import com.pustovit.marky.core.database.note.NoteDao
 import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.EmptyResult
 import com.pustovit.marky.core.domain.note.Note

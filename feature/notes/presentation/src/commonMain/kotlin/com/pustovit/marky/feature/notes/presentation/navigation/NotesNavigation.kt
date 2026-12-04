@@ -4,8 +4,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
-import com.pustovit.marky.feature.notes.presentation.NoteListRoot
-import com.pustovit.marky.feature.notes.presentation.NoteRoot
+import com.pustovit.marky.feature.notes.presentation.note.NoteRoot
+import com.pustovit.marky.feature.notes.presentation.notelist.NoteListRoot
 import kotlinx.serialization.Serializable
 
 @Serializable

@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.note
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -7,7 +7,7 @@ import com.pustovit.marky.core.designsystem.component.EditMode
 import com.pustovit.marky.core.domain.Result
 import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.presentation.ui.UiText
-import com.pustovit.marky.feature.notes.domain.NoteRepository
+import com.pustovit.marky.feature.notes.domain.note.NoteRepository
 import com.pustovit.marky.feature.notes.presentation.markdown.applyMarkdownFormat
 import com.pustovit.marky.feature.notes.presentation.markdown.parseNoteMarkdown
 import com.pustovit.marky.feature.notes.presentation.markdown.toggleNoteCheckbox

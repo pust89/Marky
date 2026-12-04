@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.notelist
 
 internal const val DAY_MILLIS = 86_400_000L
 private const val HOUR_MILLIS = 3_600_000L

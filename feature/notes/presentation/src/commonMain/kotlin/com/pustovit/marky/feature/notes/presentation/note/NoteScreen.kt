@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.note
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

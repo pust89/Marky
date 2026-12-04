@@ -1,4 +1,4 @@
-package com.pustovit.marky.core.database
+package com.pustovit.marky.core.database.note
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

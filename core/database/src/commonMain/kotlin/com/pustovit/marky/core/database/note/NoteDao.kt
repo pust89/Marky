@@ -1,4 +1,4 @@
-package com.pustovit.marky.core.database
+package com.pustovit.marky.core.database.note
 
 import androidx.room.Dao
 import androidx.room.Query

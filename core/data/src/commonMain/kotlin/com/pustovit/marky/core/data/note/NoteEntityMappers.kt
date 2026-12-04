@@ -1,6 +1,6 @@
 package com.pustovit.marky.core.data.note
 
-import com.pustovit.marky.core.database.NoteEntity
+import com.pustovit.marky.core.database.note.NoteEntity
 import com.pustovit.marky.core.domain.note.Note
 
 internal fun NoteEntity.toNote(): Note {
