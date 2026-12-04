@@ -267,6 +267,22 @@ private fun NotePreview(
         if (title.isNotBlank()) {
             Text(text = title, style = FieldTypography.documentTitle, color = colors.ink)
         }
+        NoteMarkdownBlocks(
+            blocks = blocks,
+            onLinkClick = onLinkClick,
+            onCheckToggle = onCheckToggle,
+        )
+    }
+}
+
+@Composable
+internal fun NoteMarkdownBlocks(
+    blocks: List<MarkdownBlock>,
+    onLinkClick: (String) -> Unit,
+    onCheckToggle: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
         blocks.forEach { block ->
             when (block) {
                 is MarkdownBlock.Heading -> MarkdownHeading(

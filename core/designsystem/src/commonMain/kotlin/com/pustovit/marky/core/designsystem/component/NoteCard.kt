@@ -32,11 +32,12 @@ import com.pustovit.marky.core.designsystem.theme.rememberPreviewPressed
 @Composable
 fun NoteCard(
     title: String,
-    preview: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    preview: String = "",
     meta: String? = null,
     highlight: String? = null,
+    body: (@Composable () -> Unit)? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     val pressed by interactionSource.collectIsPressedAsState()
@@ -55,13 +56,17 @@ fun NoteCard(
                 style = FieldTypography.cardTitle,
                 color = colors.ink,
             )
-            Text(
-                text = highlighted(preview, highlight),
-                modifier = Modifier.padding(top = 4.dp),
-                style = FieldTypography.preview,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (body != null) {
+                body()
+            } else if (preview.isNotEmpty()) {
+                Text(
+                    text = highlighted(preview, highlight),
+                    modifier = Modifier.padding(top = 4.dp),
+                    style = FieldTypography.preview,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             if (meta != null) {
                 Text(
                     text = meta,
