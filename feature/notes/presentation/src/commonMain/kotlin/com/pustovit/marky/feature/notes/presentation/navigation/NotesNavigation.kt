@@ -4,9 +4,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
-import androidx.navigation.toRoute
 import com.pustovit.marky.feature.notes.presentation.NoteListRoot
-import com.pustovit.marky.feature.notes.presentation.NoteScreen
+import com.pustovit.marky.feature.notes.presentation.NoteRoot
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -31,16 +30,8 @@ fun NavGraphBuilder.notesGraph(
                 onCreateClick = { navController.navigate(NoteRoute(noteId = "")) },
             )
         }
-        composable<NoteRoute> { entry ->
-            val route = entry.toRoute<NoteRoute>()
-            NoteScreen(
-                noteId = route.noteId,
-                onBackClick = { navController.popBackStack() },
-                onNoteListClick = {
-                    navController.popBackStack(NoteListRoute, inclusive = false)
-                },
-                onSearchClick = onNavigateToSearch,
-            )
+        composable<NoteRoute> {
+            NoteRoot(onBack = { navController.popBackStack() })
         }
     }
 }

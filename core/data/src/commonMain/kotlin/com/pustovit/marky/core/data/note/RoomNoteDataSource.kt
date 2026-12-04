@@ -44,9 +44,22 @@ class RoomNoteDataSource(
         }
     }
 
+    override suspend fun getNote(id: String): Result<Note?, DataError.Local> {
+        return safeDbCall {
+            Result.Success(dao.getById(id)?.toNote())
+        }
+    }
+
     override suspend fun upsert(note: Note): EmptyResult<DataError.Local> {
         return safeDbCall {
             dao.upsert(note.toNoteEntity())
+            Result.Success(Unit)
+        }
+    }
+
+    override suspend fun delete(id: String): EmptyResult<DataError.Local> {
+        return safeDbCall {
+            dao.deleteById(id)
             Result.Success(Unit)
         }
     }

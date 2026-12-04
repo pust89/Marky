@@ -7,7 +7,9 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.domain)
+            implementation(projects.core.files)
             implementation(projects.feature.notes.domain)
+            implementation(libs.jetbrains.markdown)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.compose.components.resources)

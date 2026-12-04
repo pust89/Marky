@@ -94,6 +94,12 @@ private class FakeNoteRepository(
 
     override fun observeNotes(): Flow<Result<List<Note>, DataError.Local>> = notes
 
+    override suspend fun getNote(id: String): Result<Note?, DataError.Local> = Result.Success(null)
+
+    override suspend fun upsert(note: Note): Result<Unit, DataError.Local> = Result.Success(Unit)
+
+    override suspend fun delete(id: String): Result<Unit, DataError.Local> = Result.Success(Unit)
+
     fun emit(value: Result<List<Note>, DataError.Local>) {
         notes.value = value
     }
