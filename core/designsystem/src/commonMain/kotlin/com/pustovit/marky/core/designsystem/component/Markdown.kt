@@ -158,7 +158,7 @@ fun MarkdownQuote(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        color = colors.surface,
+        color = colors.quoteBg,
         border = BorderStroke(1.dp, colors.cardLine),
     ) {
         Text(
