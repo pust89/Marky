@@ -14,6 +14,7 @@
   --sage-soft-pressed: #D5E8DF;
   --sage-text: #1F6B52;
   --on-sage: #FFFFFF;
+  --quote-bg: #F2F2F2;
   --code-bg: #1C2B24;
   --code-fg: #E7F2EC;
   --code-line: transparent;
@@ -55,6 +56,7 @@ html[data-theme="dark"] {
   --sage-soft-pressed: #244440;
   --sage-text: #8FCBB4;
   --on-sage: #FFFFFF;
+  --quote-bg: #2A2A2A;
   --code-bg: #0C1210;
   --code-fg: #D7EBE3;
   --code-line: #2C3B35;
@@ -171,6 +173,7 @@ h1 { margin: 0 0 12px; font-size: 44px; line-height: 1.05; font-weight: 600; let
   border-radius: 16px;
   padding: 14px;
 }
+.state.is-page { background: var(--bg); }
 .swatch { display: flex; gap: 12px; width: 260px; align-items: center; }
 .swatch i { width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--line); flex: none; }
 .swatch strong, .role strong, .state figcaption strong { display: block; font-size: 15px; }
@@ -461,12 +464,17 @@ mark { background: var(--highlight); color: var(--highlight-ink); border-radius:
 .md .checks { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
 .md blockquote {
   margin: 14px 0 0;
-  background: var(--surface);
+  background: var(--quote-bg);
   border: 1px solid var(--card-line);
   border-radius: 14px;
   padding: 14px 16px;
   font-size: 16.5px;
   line-height: 1.45;
+  color: var(--ink);
+}
+.md blockquote.on-card {
+  background: var(--quote-bg);
+  color: var(--ink);
 }
 .md pre:not(.source) {
   margin: 14px 0 0;

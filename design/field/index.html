@@ -72,6 +72,7 @@
       <div class="swatch"><i style="background: var(--sage-soft)"></i><div><strong>Sage soft</strong><span class="meta">sage-soft · chips, tracks</span><div class="hexes"><code>Light #E4F0EA</code><code>Dark #1A3330</code></div></div></div>
       <div class="swatch"><i style="background: var(--sage-text)"></i><div><strong>Sage text</strong><span class="meta">sage-text · links, meta, H1, H3</span><div class="hexes"><code>Light #1F6B52</code><code>Dark #8FCBB4</code></div></div></div>
       <div class="swatch"><i style="background: var(--on-sage)"></i><div><strong>On sage</strong><span class="meta">on-sage · label on a filled control</span><div class="hexes"><code>Light #FFFFFF</code><code>Dark #FFFFFF</code></div></div></div>
+      <div class="swatch"><i style="background: var(--quote-bg)"></i><div><strong>Quote background</strong><span class="meta">quote-bg · quote panel</span><div class="hexes"><code>Light #F2F2F2</code><code>Dark #2A2A2A</code></div></div></div>
       <div class="swatch"><i style="background: var(--code-bg)"></i><div><strong>Code background</strong><span class="meta">code-bg</span><div class="hexes"><code>Light #1C2B24</code><code>Dark #0C1210</code></div></div></div>
       <div class="swatch"><i style="background: var(--code-fg)"></i><div><strong>Code text</strong><span class="meta">code-fg</span><div class="hexes"><code>Light #E7F2EC</code><code>Dark #D7EBE3</code></div></div></div>
       <div class="swatch"><i style="background: var(--danger)"></i><div><strong>Danger text</strong><span class="meta">danger · destructive labels</span><div class="hexes"><code>Light #9D2C2C</code><code>Dark #F0B4AE</code></div></div></div>
@@ -250,8 +251,18 @@
 
   <section class="block" id="card">
     <h2>Note card</h2>
-    <p>The notes list and search results. Title, a two-line preview, and on the list a sage meta line. Pinned notes use the same card. The word Pinned in the meta line is the pin indicator. Search highlights the match and drops the time.</p>
+    <p>The notes list and search results. Title, a two-line preview, and on the list a sage meta line. Pinned notes use the same card. The word Pinned in the meta line is the pin indicator. Search highlights the match and drops the time. A quote in the card uses quote-bg, with ink text.</p>
     <div class="stage">
+      <figure class="state" style="width:300px">
+        <button class="note-card" type="button">
+          <div class="note-card-title">Weekend market</div>
+          <div class="md" style="padding:0">
+            <blockquote class="on-card">If it rains, the covered row still has coffee and the book stall.</blockquote>
+          </div>
+          <div class="note-card-meta">2h ago</div>
+        </button>
+        <figcaption><strong>Quote</strong> quote-bg on the card</figcaption>
+      </figure>
       <figure class="state" style="width:300px">
         <button class="note-card" type="button">
           <div class="note-card-title">Weekend market</div>
@@ -350,7 +361,25 @@
 
   <section class="block" id="markdown">
     <h2>Markdown nodes</h2>
-    <p>What Preview renders. The title is separate from the Markdown. Heading 1 and heading 3 are sage text. Heading 2 is ink. Bold is SemiBold, italic is the italic cut, inline code is a sage chip, links are sage and underlined. Lists use sage markers. A checklist is the checklist row. A quote is a surface panel. A code block is Plex Mono on the code colors.</p>
+    <p>What Preview renders. The title is separate from the Markdown. Heading 1 and heading 3 are sage text. Heading 2 is ink. Bold is SemiBold, italic is the italic cut, inline code is a sage chip, links are sage and underlined. Lists use sage markers. A checklist is the checklist row. A quote uses quote-bg on the note preview, in this specimen, and on a note card. Quote text is ink. A code block is Plex Mono on the code colors.</p>
+    <div class="stage">
+      <figure class="state" style="width:300px">
+        <button class="note-card" type="button">
+          <div class="note-card-title">Weekend market</div>
+          <div class="md" style="padding:0">
+            <blockquote class="on-card">If it rains, the covered row still has coffee and the book stall.</blockquote>
+          </div>
+          <div class="note-card-meta">2h ago</div>
+        </button>
+        <figcaption><strong>Notes list</strong> quote-bg on the card</figcaption>
+      </figure>
+      <figure class="state is-page" style="width:300px">
+        <div class="md" style="padding:0">
+          <blockquote>If it rains, the covered row still has coffee and the book stall.</blockquote>
+        </div>
+        <figcaption><strong>Note preview</strong> quote-bg on the page</figcaption>
+      </figure>
+    </div>
     <div class="stage" style="display:block; max-width:420px">
       <article class="md" style="padding-left:0;padding-right:0">
         <p class="doc-title">Weekend market</p>

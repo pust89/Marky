@@ -12,5 +12,9 @@ interface NoteLocalDataSource {
 
     suspend fun getNotes(): Result<List<Note>, DataError.Local>
 
+    suspend fun getNote(id: String): Result<Note?, DataError.Local>
+
     suspend fun upsert(note: Note): EmptyResult<DataError.Local>
+
+    suspend fun delete(id: String): EmptyResult<DataError.Local>
 }

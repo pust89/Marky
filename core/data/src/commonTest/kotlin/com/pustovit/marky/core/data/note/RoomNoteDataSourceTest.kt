@@ -1,8 +1,7 @@
-package com.pustovit.marky.core.data
+package com.pustovit.marky.core.data.note
 
-import com.pustovit.marky.core.data.note.RoomNoteDataSource
-import com.pustovit.marky.core.database.NoteDao
-import com.pustovit.marky.core.database.NoteEntity
+import com.pustovit.marky.core.database.note.NoteDao
+import com.pustovit.marky.core.database.note.NoteEntity
 import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.domain.Result
@@ -182,6 +181,71 @@ class RoomNoteDataSourceTest {
 
         assertFailsWith<CancellationException> {
             source.upsert(note(id = "1"))
+        }
+    }
+
+    @Test
+    fun `getNote returns the stored note`() = runTest {
+        val stored = note(id = "market", title = "Weekend market", text = "Bring the bag", pinned = true)
+        val source = RoomNoteDataSource(FakeNoteDao(listOf(stored.toEntity(), note(id = "other").toEntity())))
+
+        assertEquals(Result.Success(stored), source.getNote("market"))
+    }
+
+    @Test
+    fun `getNote returns null when the id is missing`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao(listOf(note(id = "market").toEntity())))
+
+        assertEquals(Result.Success(null), source.getNote(""))
+        assertEquals(Result.Success(null), source.getNote("missing"))
+    }
+
+    @Test
+    fun `getNote maps a database failure to unknown`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao(error = IllegalStateException("disk")))
+
+        assertEquals(Result.Error(DataError.Local.UNKNOWN), source.getNote("market"))
+    }
+
+    @Test
+    fun `getNote rethrows cancellation`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao(error = CancellationException("cancelled")))
+
+        assertFailsWith<CancellationException> {
+            source.getNote("market")
+        }
+    }
+
+    @Test
+    fun `delete removes the note and leaves the others`() = runTest {
+        val dao = FakeNoteDao(listOf(note(id = "market").toEntity(), note(id = "keep").toEntity()))
+        val source = RoomNoteDataSource(dao)
+
+        assertEquals(Result.Success(Unit), source.delete("market"))
+        assertEquals(Result.Success(note(id = "keep")), source.getNote("keep"))
+        assertEquals(Result.Success(null), source.getNote("market"))
+    }
+
+    @Test
+    fun `delete of a missing id still succeeds`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao())
+
+        assertEquals(Result.Success(Unit), source.delete("missing"))
+    }
+
+    @Test
+    fun `delete maps a database failure to unknown`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao(error = IllegalStateException("disk")))
+
+        assertEquals(Result.Error(DataError.Local.UNKNOWN), source.delete("market"))
+    }
+
+    @Test
+    fun `delete rethrows cancellation`() = runTest {
+        val source = RoomNoteDataSource(FakeNoteDao(error = CancellationException("cancelled")))
+
+        assertFailsWith<CancellationException> {
+            source.delete("market")
         }
     }
 }

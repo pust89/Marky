@@ -1,4 +1,4 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.notelist
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,11 +24,17 @@ import com.pustovit.marky.core.designsystem.component.CreateButton
 import com.pustovit.marky.core.designsystem.component.EmptyState
 import com.pustovit.marky.core.designsystem.component.FieldIcons
 import com.pustovit.marky.core.designsystem.component.IconButton
+import com.pustovit.marky.core.designsystem.component.MarkdownInline
 import com.pustovit.marky.core.designsystem.component.NoteCard
+import com.pustovit.marky.feature.notes.presentation.markdown.MarkdownBlock
+import com.pustovit.marky.feature.notes.presentation.note.NoteMarkdownBlocks
 import com.pustovit.marky.core.designsystem.component.Snackbar
 import com.pustovit.marky.core.designsystem.theme.FieldTheme
 import com.pustovit.marky.core.designsystem.theme.FieldTypography
 import com.pustovit.marky.core.designsystem.theme.LocalFieldColors
+import com.pustovit.marky.core.domain.Result
+import com.pustovit.marky.core.files.FileType
+import com.pustovit.marky.core.files.rememberFilePicker
 import com.pustovit.marky.core.presentation.ui.UiText
 import marky.feature.notes.presentation.generated.resources.Res
 import marky.feature.notes.presentation.generated.resources.cd_import
@@ -69,16 +76,21 @@ import org.koin.compose.viewmodel.koinViewModel
 fun NoteListRoot(
     onNoteClick: (String) -> Unit,
     onSearchClick: () -> Unit,
-    onImportClick: () -> Unit,
     onCreateClick: () -> Unit,
     viewModel: NoteListViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val picker = rememberFilePicker(FileType.Markdown) { result ->
+        when (result) {
+            is Result.Success -> viewModel.onAction(NoteListAction.ImportPicked(result.data))
+            is Result.Error -> viewModel.onAction(NoteListAction.ImportFailed)
+        }
+    }
     NoteListScreen(
         state = state,
         onNoteClick = onNoteClick,
         onSearchClick = onSearchClick,
-        onImportClick = onImportClick,
+        onImportClick = { picker.launch() },
         onCreateClick = onCreateClick,
     )
 }
@@ -221,9 +233,16 @@ private fun NoteRow(
     modifier: Modifier = Modifier,
 ) {
     val edited = note.editedAt.label()
+    val uriHandler = LocalUriHandler.current
     NoteCard(
         title = note.title,
-        preview = note.preview,
+        body = {
+            NoteMarkdownBlocks(
+                blocks = note.blocks,
+                onLinkClick = { url -> runCatching { uriHandler.openUri(url) } },
+                onCheckToggle = null,
+            )
+        },
         meta = if (note.pinned) stringResource(Res.string.meta_pinned, edited) else edited,
         onClick = onClick,
         modifier = modifier.padding(
@@ -325,13 +344,17 @@ private fun NoteListScreenPreview(state: NoteListState) {
     )
 }
 
+private fun plainBlocks(text: String): List<MarkdownBlock> {
+    return listOf(MarkdownBlock.Paragraph(listOf(MarkdownInline.Plain(text))))
+}
+
 private fun sampleNotes(): NoteListState {
     return NoteListState(
         pinned = listOf(
             NoteCardUi(
                 id = "packing",
                 title = "Packing list",
-                preview = "Cash, tote, notebook, and the charger that always gets left.",
+                blocks = plainBlocks("Cash, tote, notebook, and the charger that always gets left."),
                 editedAt = EditedAt.Yesterday,
                 pinned = true,
             ),
@@ -340,21 +363,21 @@ private fun sampleNotes(): NoteListState {
             NoteCardUi(
                 id = "market",
                 title = "Weekend market",
-                preview = "The riverside market opens at eight. Bring the canvas bag.",
+                blocks = plainBlocks("The riverside market opens at eight. Bring the canvas bag."),
                 editedAt = EditedAt.HoursAgo(2),
                 pinned = false,
             ),
             NoteCardUi(
                 id = "camera",
                 title = "Camera settings",
-                preview = "ISO 200 outdoors, f/4 if the light holds through the morning.",
+                blocks = plainBlocks("ISO 200 outdoors, f/4 if the light holds through the morning."),
                 editedAt = EditedAt.Yesterday,
                 pinned = false,
             ),
             NoteCardUi(
                 id = "bread",
                 title = "Bread",
-                preview = "Start the levain the night before. Bake in a hot pot.",
+                blocks = plainBlocks("Start the levain the night before. Bake in a hot pot."),
                 editedAt = EditedAt.Weekday(NoteWeekday.Monday),
                 pinned = false,
             ),

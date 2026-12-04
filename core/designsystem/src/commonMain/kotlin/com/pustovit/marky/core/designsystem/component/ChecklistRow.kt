@@ -39,36 +39,59 @@ import com.pustovit.marky.core.designsystem.theme.rememberPreviewPressed
 fun ChecklistRow(
     label: String,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
+    onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     val pressed by interactionSource.collectIsPressedAsState()
     val colors = LocalFieldColors.current
-    Surface(
-        onClick = { onCheckedChange(!checked) },
-        modifier = modifier.fillMaxWidth().heightIn(min = 44.dp),
-        shape = RoundedCornerShape(12.dp),
-        color = if (pressed) colors.sageSoft else colors.surface,
-        border = BorderStroke(1.dp, colors.cardLine),
-        interactionSource = interactionSource,
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+    val shape = RoundedCornerShape(12.dp)
+    val border = BorderStroke(1.dp, colors.cardLine)
+    val rowModifier = modifier.fillMaxWidth().heightIn(min = 44.dp)
+    if (onCheckedChange != null) {
+        Surface(
+            onClick = { onCheckedChange(!checked) },
+            modifier = rowModifier,
+            shape = shape,
+            color = if (pressed) colors.sageSoft else colors.surface,
+            border = border,
+            interactionSource = interactionSource,
         ) {
-            CheckBox(checked = checked)
-            Text(
-                text = label,
-                modifier = Modifier.padding(start = 10.dp),
-                style = TextStyle(
-                    fontFamily = FieldFonts.sans,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 16.sp,
-                    color = if (checked) colors.ink2 else colors.ink,
-                ),
-            )
+            ChecklistLabel(label = label, checked = checked)
         }
+    } else {
+        Surface(
+            modifier = rowModifier,
+            shape = shape,
+            color = colors.surface,
+            border = border,
+        ) {
+            ChecklistLabel(label = label, checked = checked)
+        }
+    }
+}
+
+@Composable
+private fun ChecklistLabel(
+    label: String,
+    checked: Boolean,
+) {
+    val colors = LocalFieldColors.current
+    Row(
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CheckBox(checked = checked)
+        Text(
+            text = label,
+            modifier = Modifier.padding(start = 10.dp),
+            style = TextStyle(
+                fontFamily = FieldFonts.sans,
+                fontWeight = FontWeight.Normal,
+                fontSize = 16.sp,
+                color = if (checked) colors.ink2 else colors.ink,
+            ),
+        )
     }
 }
 

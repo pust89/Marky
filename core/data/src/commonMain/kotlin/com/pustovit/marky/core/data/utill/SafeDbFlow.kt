@@ -3,6 +3,7 @@ package com.pustovit.marky.core.data.utill
 import androidx.sqlite.SQLiteException
 import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.Result
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
@@ -17,6 +18,7 @@ inline fun <T> safeDbFlow(crossinline block: () -> Flow<T>): Flow<Result<T, Data
             Result.Success(it)
         }
         .catch { error ->
+            if (error is CancellationException) throw error
             val result: Result<T, DataError.Local> = if (error is SQLiteException) {
                 Result.Error(sqliteErrorToDataError(error.message))
             } else {

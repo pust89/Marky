@@ -1,8 +1,11 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.notelist
 
 import androidx.compose.runtime.Stable
 import com.pustovit.marky.core.domain.note.Note
+import com.pustovit.marky.core.files.PickedFile
 import com.pustovit.marky.core.presentation.ui.UiText
+import com.pustovit.marky.feature.notes.presentation.markdown.MarkdownBlock
+import com.pustovit.marky.feature.notes.presentation.markdown.parseNoteMarkdown
 
 @Stable
 data class NoteListState(
@@ -17,7 +20,7 @@ data class NoteListState(
 data class NoteCardUi(
     val id: String,
     val title: String,
-    val preview: String,
+    val blocks: List<MarkdownBlock>,
     val editedAt: EditedAt,
     val pinned: Boolean,
 )
@@ -34,6 +37,12 @@ sealed interface EditedAt {
     data class FullDate(val year: Int, val month: Int, val day: Int) : EditedAt
 }
 
+sealed interface NoteListAction {
+    data class ImportPicked(val file: PickedFile) : NoteListAction
+
+    data object ImportFailed : NoteListAction
+}
+
 enum class NoteWeekday {
     Monday,
     Tuesday,
@@ -43,10 +52,6 @@ enum class NoteWeekday {
     Saturday,
     Sunday,
 }
-
-private val whitespace = Regex("\\s+")
-
-internal fun notePreview(text: String): String = text.replace(whitespace, " ").trim()
 
 internal fun List<Note>.toNoteListState(
     nowEpochMillis: Long,
@@ -69,7 +74,7 @@ private fun Note.toCard(nowEpochMillis: Long): NoteCardUi {
     return NoteCardUi(
         id = id,
         title = title,
-        preview = notePreview(text),
+        blocks = parseNoteMarkdown(text),
         editedAt = editedAt(updatedAtEpochMillis, nowEpochMillis),
         pinned = pinned,
     )

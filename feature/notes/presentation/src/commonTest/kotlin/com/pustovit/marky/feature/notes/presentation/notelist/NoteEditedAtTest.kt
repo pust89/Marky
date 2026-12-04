@@ -1,9 +1,10 @@
-package com.pustovit.marky.feature.notes.presentation
+package com.pustovit.marky.feature.notes.presentation.notelist
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.presentation.ui.UiText
+import com.pustovit.marky.feature.notes.presentation.markdown.parseNoteMarkdown
 import kotlin.test.Test
 
 class NoteEditedAtTest {
@@ -115,11 +116,20 @@ class NoteEditedAtTest {
     }
 
     @Test
-    fun `preview collapses whitespace and keeps emoji intact`() {
-        assertThat(notePreview("  Cash,\ntote \t notebook  ")).isEqualTo("Cash, tote notebook")
-        assertThat(notePreview("👍🏽\nfamily 👨‍👩‍👧‍👦")).isEqualTo("👍🏽 family 👨‍👩‍👧‍👦")
-        assertThat(notePreview("\n\t")).isEqualTo("")
-        assertThat(notePreview("e\u0301")).isEqualTo("e\u0301")
+    fun `a card keeps the same markdown blocks as the note screen`() {
+        val text = "The **riverside** opens\n\n- Cash"
+        val notes = listOf(
+            Note(
+                id = "market",
+                title = "Weekend",
+                text = text,
+                pinned = false,
+                updatedAtEpochMillis = 0L,
+            ),
+        )
+
+        assertThat(notes.toNoteListState(0L).recent.single().blocks)
+            .isEqualTo(parseNoteMarkdown(text))
     }
 
     @Test
