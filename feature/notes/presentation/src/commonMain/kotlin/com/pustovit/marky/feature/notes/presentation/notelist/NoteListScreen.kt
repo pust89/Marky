@@ -32,6 +32,9 @@ import com.pustovit.marky.core.designsystem.component.Snackbar
 import com.pustovit.marky.core.designsystem.theme.FieldTheme
 import com.pustovit.marky.core.designsystem.theme.FieldTypography
 import com.pustovit.marky.core.designsystem.theme.LocalFieldColors
+import com.pustovit.marky.core.domain.Result
+import com.pustovit.marky.core.files.FileType
+import com.pustovit.marky.core.files.rememberFilePicker
 import com.pustovit.marky.core.presentation.ui.UiText
 import marky.feature.notes.presentation.generated.resources.Res
 import marky.feature.notes.presentation.generated.resources.cd_import
@@ -73,16 +76,21 @@ import org.koin.compose.viewmodel.koinViewModel
 fun NoteListRoot(
     onNoteClick: (String) -> Unit,
     onSearchClick: () -> Unit,
-    onImportClick: () -> Unit,
     onCreateClick: () -> Unit,
     viewModel: NoteListViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val picker = rememberFilePicker(FileType.Markdown) { result ->
+        when (result) {
+            is Result.Success -> viewModel.onAction(NoteListAction.ImportPicked(result.data))
+            is Result.Error -> viewModel.onAction(NoteListAction.ImportFailed)
+        }
+    }
     NoteListScreen(
         state = state,
         onNoteClick = onNoteClick,
         onSearchClick = onSearchClick,
-        onImportClick = onImportClick,
+        onImportClick = { picker.launch() },
         onCreateClick = onCreateClick,
     )
 }

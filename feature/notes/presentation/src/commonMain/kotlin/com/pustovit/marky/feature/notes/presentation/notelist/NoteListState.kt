@@ -2,6 +2,7 @@ package com.pustovit.marky.feature.notes.presentation.notelist
 
 import androidx.compose.runtime.Stable
 import com.pustovit.marky.core.domain.note.Note
+import com.pustovit.marky.core.files.PickedFile
 import com.pustovit.marky.core.presentation.ui.UiText
 import com.pustovit.marky.feature.notes.presentation.markdown.MarkdownBlock
 import com.pustovit.marky.feature.notes.presentation.markdown.parseNoteMarkdown
@@ -34,6 +35,12 @@ sealed interface EditedAt {
     data class Weekday(val day: NoteWeekday) : EditedAt
 
     data class FullDate(val year: Int, val month: Int, val day: Int) : EditedAt
+}
+
+sealed interface NoteListAction {
+    data class ImportPicked(val file: PickedFile) : NoteListAction
+
+    data object ImportFailed : NoteListAction
 }
 
 enum class NoteWeekday {

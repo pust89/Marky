@@ -26,7 +26,6 @@ fun NavGraphBuilder.notesGraph(
             NoteListRoot(
                 onNoteClick = { noteId -> navController.navigate(NoteRoute(noteId)) },
                 onSearchClick = onNavigateToSearch,
-                onImportClick = {},
                 onCreateClick = { navController.navigate(NoteRoute(noteId = "")) },
             )
         }
