@@ -279,7 +279,7 @@ private fun NotePreview(
 internal fun NoteMarkdownBlocks(
     blocks: List<MarkdownBlock>,
     onLinkClick: (String) -> Unit,
-    onCheckToggle: (Int) -> Unit,
+    onCheckToggle: ((Int) -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -308,7 +308,7 @@ internal fun NoteMarkdownBlocks(
                         ChecklistRow(
                             label = item.label,
                             checked = item.checked,
-                            onCheckedChange = { onCheckToggle(item.index) },
+                            onCheckedChange = onCheckToggle?.let { toggle -> { toggle(item.index) } },
                             modifier = Modifier.padding(top = if (index == 0) 0.dp else 6.dp),
                         )
                     }

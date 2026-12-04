@@ -232,7 +232,7 @@ private fun NoteRow(
             NoteMarkdownBlocks(
                 blocks = note.blocks,
                 onLinkClick = { url -> runCatching { uriHandler.openUri(url) } },
-                onCheckToggle = {},
+                onCheckToggle = null,
             )
         },
         meta = if (note.pinned) stringResource(Res.string.meta_pinned, edited) else edited,
