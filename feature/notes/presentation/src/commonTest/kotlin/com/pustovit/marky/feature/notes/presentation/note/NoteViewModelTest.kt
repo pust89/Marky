@@ -15,7 +15,7 @@ import com.pustovit.marky.core.domain.DataError
 import com.pustovit.marky.core.domain.Result
 import com.pustovit.marky.core.domain.note.Note
 import com.pustovit.marky.core.presentation.ui.UiText
-import com.pustovit.marky.feature.notes.domain.note.NoteRepository
+import com.pustovit.marky.feature.notes.domain.NoteRepository
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

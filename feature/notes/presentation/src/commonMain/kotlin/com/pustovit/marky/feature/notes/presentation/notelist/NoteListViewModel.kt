@@ -3,7 +3,7 @@ package com.pustovit.marky.feature.notes.presentation.notelist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pustovit.marky.core.domain.Result
-import com.pustovit.marky.feature.notes.domain.note.NoteRepository
+import com.pustovit.marky.feature.notes.domain.NoteRepository
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
