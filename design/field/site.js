@@ -21,6 +21,14 @@
       row.setAttribute("aria-pressed", row.classList.contains("is-checked") ? "true" : "false");
       return;
     }
+    const taskCheck = event.target.closest(".task-check[data-live='true']");
+    if (taskCheck) {
+      const taskRow = taskCheck.closest(".task-row");
+      const done = taskRow.classList.toggle("is-done");
+      taskCheck.setAttribute("aria-pressed", done ? "true" : "false");
+      taskCheck.setAttribute("aria-label", done ? "Mark not done" : "Mark done");
+      return;
+    }
     const link = event.target.closest(".md a");
     if (link) event.preventDefault();
   });

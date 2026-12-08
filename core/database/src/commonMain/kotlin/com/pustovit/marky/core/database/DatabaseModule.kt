@@ -7,5 +7,7 @@ expect val databasePlatformModule: Module
 
 val databaseModule = module {
     includes(databasePlatformModule)
-    single { createDatabase(get()).noteDao() }
+    single { createDatabase(get()) }
+    single { get<MarkyDatabase>().noteDao() }
+    single { get<MarkyDatabase>().taskDao() }
 }

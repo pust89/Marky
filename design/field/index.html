@@ -22,6 +22,9 @@
   <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
   <nav class="site-nav" aria-label="Site">
     <a href="index.html" aria-current="page">Design system</a>
+    <a href="days.html">Tasks</a>
+    <a href="day.html">Day</a>
+    <a href="task.html">Task</a>
     <a href="list.html">Notes list</a>
     <a href="note.html">Notes preview</a>
     <a href="search.html">Search</a>
@@ -34,7 +37,7 @@
 <main class="wrap">
   <p class="kicker">Design system</p>
   <h1>Field</h1>
-  <p class="lede">The phone UI for Marky on iOS and Android. One set of tokens, one set of components. The screens under Notes list, Notes preview, and Search are built only from what is on this page. Light and Dark in the header restyle every specimen and every screen. In the app, the theme follows the system.</p>
+  <p class="lede">The phone UI for Marky on iOS and Android. One set of tokens, one set of components. The screens under Tasks, Day, Task, Notes list, Notes preview, and Search are built only from what is on this page. Light and Dark in the header restyle every specimen and every screen. In the app, the theme follows the system.</p>
   <nav class="toc" aria-label="On this page">
     <a href="#color">Color</a>
     <a href="#type">Type</a>
@@ -47,7 +50,10 @@
     <a href="#segment">Segment</a>
     <a href="#fields">Fields</a>
     <a href="#card">Note card</a>
+    <a href="#day-row">Day row</a>
     <a href="#check">Checklist</a>
+    <a href="#task-row">Task row</a>
+    <a href="#tabs">Tab bar</a>
     <a href="#toolbar">Toolbar</a>
     <a href="#snackbar">Snackbar</a>
     <a href="#dialog">Dialog</a>
@@ -136,7 +142,7 @@
 
   <section class="block" id="space">
     <h2>Space and shape</h2>
-    <p>Spacing steps are 4, 8, 12, 16, 20, 24, and 32. Icon buttons and checklist rows are 44 points tall. The create button is 56. Corners are 7 on the checkbox, 12 on buttons and rows, 14 on quote, code, and the snackbar, 16 on cards and menus, 20 on the dialog, and a pill on the segment, the theme switch, and the create button.</p>
+    <p>Spacing steps are 4, 8, 12, 16, 20, 24, and 32. Icon buttons, checklist rows, and task rows are 44 points tall. The create button and each tab are 56. The day row uses the note card. Corners are 7 on the checkbox, 12 on buttons and rows, 14 on quote, code, and the snackbar, 16 on cards and menus, 20 on the dialog, and a pill on the segment, the theme switch, and the create button.</p>
     <div class="space-row" aria-hidden="true">
       <div><i style="width:4px;height:24px"></i><span>4</span></div>
       <div><i style="width:8px;height:24px"></i><span>8</span></div>
@@ -169,6 +175,8 @@
       <div class="icon-cell"><button class="icon-btn" type="button" aria-label="New note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><span>New note</span></div>
       <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Pin"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h10v15l-5-3-5 3z" stroke-linejoin="round"/></svg></button><span>Pin</span></div>
       <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Delete"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5h14" stroke-linecap="round"/><path d="M9.2 7.5V5.8h5.6V7.5" stroke-linecap="round"/><path d="M7.6 7.5l.7 11h7.4l.7-11" stroke-linejoin="round"/></svg></button><span>Delete</span></div>
+      <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Tasks"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg></button><span>Tasks</span></div>
+      <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Notes"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg></button><span>Notes</span></div>
     </div>
   </section>
 
@@ -297,6 +305,21 @@
     </div>
   </section>
 
+  <section class="block" id="day-row">
+    <h2>Day row</h2>
+    <p>One date in the tasks list. The same card as a note, without a preview: the date, and a count of done tasks over all tasks that day, such as 3/5. Only dates that already have a task appear.</p>
+    <div class="stage">
+      <figure class="state" style="width:300px">
+        <button class="day-row" type="button"><span class="day-row-label">Today</span><span class="day-row-count">3/5</span></button>
+        <figcaption><strong>Enabled</strong> 3 of 5 done</figcaption>
+      </figure>
+      <figure class="state" style="width:300px">
+        <button class="day-row is-pressed" type="button"><span class="day-row-label">Today</span><span class="day-row-count">3/5</span></button>
+        <figcaption><strong>Pressed</strong></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="block" id="check">
     <h2>Checklist row</h2>
     <p>Preview only. 44 points tall, 22-point box with a 7-point radius. Ticked fill is sage, and the label shifts to secondary ink. These rows are tappable on the note screen.</p>
@@ -304,6 +327,69 @@
       <figure class="state" style="width:100%"><button class="check-row" type="button"><span class="box" aria-hidden="true"></span><span class="label">Notebook</span></button><figcaption><strong>Unchecked</strong></figcaption></figure>
       <figure class="state" style="width:100%"><button class="check-row is-checked" type="button" aria-pressed="true"><span class="box" aria-hidden="true"></span><span class="label">Cash</span></button><figcaption><strong>Checked</strong></figcaption></figure>
       <figure class="state" style="width:100%"><button class="check-row is-pressed" type="button"><span class="box" aria-hidden="true"></span><span class="label">Notebook</span></button><figcaption><strong>Pressed</strong></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" id="task-row">
+    <h2>Task row</h2>
+    <p>One task on a day. It looks like a checklist row, but the square and the text are separate targets. The square toggles done. The text opens the task and does not change the mark. A done task stays where it is, and its text shifts to secondary ink.</p>
+    <div class="stage" style="width:min(100%, 360px); flex-direction:column">
+      <figure class="state" style="width:100%">
+        <div class="task-row">
+          <button class="task-check" type="button" aria-pressed="false" aria-label="Mark done"><span class="box" aria-hidden="true"></span></button>
+          <button class="task-text" type="button">Buy coffee beans</button>
+        </div>
+        <figcaption><strong>Open</strong> Square and text are separate</figcaption>
+      </figure>
+      <figure class="state" style="width:100%">
+        <div class="task-row is-done">
+          <button class="task-check" type="button" aria-pressed="true" aria-label="Mark not done"><span class="box" aria-hidden="true"></span></button>
+          <button class="task-text" type="button">Email Mara about the stall</button>
+        </div>
+        <figcaption><strong>Done</strong> Secondary ink, same place</figcaption>
+      </figure>
+      <figure class="state" style="width:100%">
+        <div class="task-row">
+          <button class="task-check is-pressed" type="button" aria-pressed="false" aria-label="Mark done"><span class="box" aria-hidden="true"></span></button>
+          <button class="task-text" type="button">Buy coffee beans</button>
+        </div>
+        <figcaption><strong>Square pressed</strong></figcaption>
+      </figure>
+      <figure class="state" style="width:100%">
+        <div class="task-row">
+          <button class="task-check" type="button" aria-pressed="false" aria-label="Mark done"><span class="box" aria-hidden="true"></span></button>
+          <button class="task-text is-pressed" type="button">Buy coffee beans</button>
+        </div>
+        <figcaption><strong>Text pressed</strong> Opens the task</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="tabs">
+    <h2>Tab bar</h2>
+    <p>Two tabs on the tasks list and the notes list: Tasks and Notes. The selected tab is sage text. The bar is hidden on a day, a task, a note, and search. The create button sits above it.</p>
+    <div class="stage">
+      <figure class="state">
+        <nav class="tab-bar" aria-label="Tasks selected">
+          <button class="tab is-selected" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
+        <figcaption><strong>Tasks selected</strong></figcaption>
+      </figure>
+      <figure class="state">
+        <nav class="tab-bar" aria-label="Notes selected">
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab is-selected" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
+        <figcaption><strong>Notes selected</strong></figcaption>
+      </figure>
+      <figure class="state">
+        <nav class="tab-bar" aria-label="Tasks pressed">
+          <button class="tab is-selected is-pressed" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
+        <figcaption><strong>Pressed</strong></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -401,7 +487,7 @@ gate B, row 4</pre>
       </article>
     </div>
   </section>
-  <p class="colophon">Next pages apply this system: the notes list, the note in preview and edit, and search. Each includes its empty state. Dark theme is the same components with the dark tokens.</p>
+  <p class="colophon">Next pages apply this system: the task days, one day, one task, the notes list, the note in preview and edit, and search. Each includes its empty state. Dark theme is the same components with the dark tokens.</p>
 </main>
 <script src="site.js"></script>
 </body>
