@@ -264,7 +264,7 @@ private fun DayListPreview(state: DayListState) {
             onCreateClick = {},
             modifier = Modifier.weight(1f),
         )
-        MainTabBar(selected = MainTab.Tasks, onTasksClick = {}, onNotesClick = {})
+        MainTabBar(selected = MainTab.Tasks, onTasksClick = {}, onNotesClick = {}, onWeatherClick = {})
     }
 }
 

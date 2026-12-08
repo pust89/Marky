@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather · Field · Marky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("theme");
+  var s = localStorage.getItem("marky-field-theme");
+  var sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = (q || s || sys) === "dark" ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Design system</a>
+    <a href="days.html">Tasks</a>
+    <a href="day.html">Day</a>
+    <a href="task.html">Task</a>
+    <a href="list.html">Notes list</a>
+    <a href="note.html">Notes preview</a>
+    <a href="search.html">Search</a>
+    <a href="weather.html" aria-current="page">Weather</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">Weather</p>
+  <h1>Погода</h1>
+  <p class="lede">A placeholder until the next release. The title is Погода. The only sentence on the screen is «Будет в следующем релизе», centered under the title. The Weather tab is selected. There is no forecast.</p>
+  <div class="gallery">
+    <article class="specimen">
+      <div class="device"><div class="screen has-tabs">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="scroll empty-host">
+          <div class="list-head">
+            <h2 class="list-title">Погода</h2>
+          </div>
+          <p class="weather-message">Будет в следующем релизе</p>
+        </div>
+        <nav class="tab-bar" aria-label="Sections">
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+          <button class="tab is-selected" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.25"/><path d="M17.5 12h3.1M15.9 8.1 18.1 5.9M12 6.5V3.4M8.1 8.1 5.9 5.9M6.5 12H3.4M8.1 15.9 5.9 18.1M12 17.5v3.1M15.9 15.9 18.1 18.1" stroke-linecap="round"/></svg><span>Погода</span></button>
+        </nav>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Placeholder</h3>
+      <p class="caption">The screen name is Погода. The centered sentence is the whole body. The Погода tab is selected.</p>
+    </article>
+  </div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

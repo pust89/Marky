@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.convention.cmp.application)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -24,6 +25,10 @@ kotlin {
             implementation(projects.feature.tasks.data)
             implementation(projects.feature.tasks.presentation)
             implementation(libs.androidx.navigation.compose)
+            implementation(libs.kotlinx.serialization.json)
+        }
+        commonTest.dependencies {
+            implementation(libs.assertk)
         }
     }
 }
