@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pustovit.marky.core.designsystem.component.CreateButton
 import com.pustovit.marky.core.designsystem.component.EmptyState
+import com.pustovit.marky.core.designsystem.component.MainTab
+import com.pustovit.marky.core.designsystem.component.MainTabBar
 import com.pustovit.marky.core.designsystem.component.FieldIcons
 import com.pustovit.marky.core.designsystem.component.IconButton
 import com.pustovit.marky.core.designsystem.component.MarkdownInline
@@ -164,7 +166,7 @@ fun NoteListScreen(
                 message = error.asString(),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                    .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
             )
         }
         CreateButton(
@@ -173,7 +175,7 @@ fun NoteListScreen(
                 .align(Alignment.BottomEnd)
                 .padding(
                     end = 20.dp,
-                    bottom = if (state.importError == null) 28.dp else 96.dp,
+                    bottom = if (state.importError == null) 16.dp else 84.dp,
                 ),
         )
     }
@@ -289,31 +291,31 @@ private fun Int.label() = when (this) {
     else -> Res.string.month_dec
 }
 
-@Preview(name = "Populated")
+@Preview(name = "Populated", widthDp = 390, heightDp = 844)
 @Composable
 private fun NoteListPopulatedPreview() {
     FieldTheme { NoteListScreenPreview(sampleNotes()) }
 }
 
-@Preview(name = "Populated, dark")
+@Preview(name = "Populated, dark", widthDp = 390, heightDp = 844)
 @Composable
 private fun NoteListPopulatedDarkPreview() {
     FieldTheme(darkTheme = true) { NoteListScreenPreview(sampleNotes()) }
 }
 
-@Preview(name = "Empty")
+@Preview(name = "Empty", widthDp = 390, heightDp = 844)
 @Composable
 private fun NoteListEmptyPreview() {
     FieldTheme { NoteListScreenPreview(NoteListState()) }
 }
 
-@Preview(name = "Empty, dark")
+@Preview(name = "Empty, dark", widthDp = 390, heightDp = 844)
 @Composable
 private fun NoteListEmptyDarkPreview() {
     FieldTheme(darkTheme = true) { NoteListScreenPreview(NoteListState()) }
 }
 
-@Preview(name = "Import failed")
+@Preview(name = "Import failed", widthDp = 390, heightDp = 844)
 @Composable
 private fun NoteListImportFailedPreview() {
     FieldTheme {
@@ -323,7 +325,7 @@ private fun NoteListImportFailedPreview() {
     }
 }
 
-@Preview(name = "Import failed, dark")
+@Preview(name = "Import failed, dark", widthDp = 390, heightDp = 844)
 @Composable
 private fun NoteListImportFailedDarkPreview() {
     FieldTheme(darkTheme = true) {
@@ -335,13 +337,26 @@ private fun NoteListImportFailedDarkPreview() {
 
 @Composable
 private fun NoteListScreenPreview(state: NoteListState) {
-    NoteListScreen(
-        state = state,
-        onNoteClick = {},
-        onSearchClick = {},
-        onImportClick = {},
-        onCreateClick = {},
-    )
+    val colors = LocalFieldColors.current
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.bg),
+    ) {
+        NoteListScreen(
+            state = state,
+            onNoteClick = {},
+            onSearchClick = {},
+            onImportClick = {},
+            onCreateClick = {},
+            modifier = Modifier.weight(1f),
+        )
+        MainTabBar(
+            selected = MainTab.Notes,
+            onTasksClick = {},
+            onNotesClick = {},
+        )
+    }
 }
 
 private fun plainBlocks(text: String): List<MarkdownBlock> {

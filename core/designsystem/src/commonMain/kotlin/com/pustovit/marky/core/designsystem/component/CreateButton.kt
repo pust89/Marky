@@ -28,6 +28,7 @@ fun CreateButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    contentDescription: String = stringResource(Res.string.cd_new_note),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     val pressed by interactionSource.collectIsPressedAsState()
@@ -67,7 +68,7 @@ fun CreateButton(
     ) {
         Icon(
             painter = FieldIcons.Plus,
-            contentDescription = stringResource(Res.string.cd_new_note),
+            contentDescription = contentDescription,
             modifier = Modifier.size(24.dp),
         )
     }

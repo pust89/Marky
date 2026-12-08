@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day · Field · Marky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("theme");
+  var s = localStorage.getItem("marky-field-theme");
+  var sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = (q || s || sys) === "dark" ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Design system</a>
+    <a href="days.html">Tasks</a>
+    <a href="day.html" aria-current="page">Day</a>
+    <a href="task.html">Task</a>
+    <a href="list.html">Notes list</a>
+    <a href="note.html">Notes preview</a>
+    <a href="search.html">Search</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">Day</p>
+  <h1>One date</h1>
+  <p class="lede">Tasks for a single date, oldest first. The square marks a task done and leaves it in place. The text opens the task. The plus adds a task for this date, including a date that has already passed. The tab bar is not on this screen.</p>
+  <div class="gallery">
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="note-bar">
+          <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="scroll with-fab">
+          <div class="list-head">
+            <h2 class="list-title">Today</h2>
+          </div>
+          <div class="list">
+            <div class="task-row">
+              <button class="task-check" type="button" data-live="true" aria-pressed="false" aria-label="Mark done"><span class="box" aria-hidden="true"></span></button>
+              <button class="task-text" type="button">Buy coffee beans</button>
+            </div>
+            <div class="task-row is-done">
+              <button class="task-check" type="button" data-live="true" aria-pressed="true" aria-label="Mark not done"><span class="box" aria-hidden="true"></span></button>
+              <button class="task-text" type="button">Email Mara about the stall</button>
+            </div>
+            <div class="task-row">
+              <button class="task-check" type="button" data-live="true" aria-pressed="false" aria-label="Mark done"><span class="box" aria-hidden="true"></span></button>
+              <button class="task-text" type="button">Pack the canvas bag</button>
+            </div>
+            <div class="task-row is-done">
+              <button class="task-check" type="button" data-live="true" aria-pressed="true" aria-label="Mark not done"><span class="box" aria-hidden="true"></span></button>
+              <button class="task-text" type="button">Charge the camera</button>
+            </div>
+          </div>
+        </div>
+        <button class="fab" type="button" aria-label="New task"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Populated</h3>
+      <p class="caption">Done and not done tasks share the list. A done task stays put, in secondary ink. The row shows the first line only. The plus adds a task for this date.</p>
+    </article>
+
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="note-bar">
+          <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="scroll empty-host">
+          <div class="list-head">
+            <h2 class="list-title">Tomorrow</h2>
+          </div>
+          <div class="empty">
+            <div class="glyph"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg></div>
+            <h3>No tasks yet</h3>
+            <p>Add one for this day.</p>
+          </div>
+        </div>
+        <button class="fab" type="button" aria-label="New task"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Empty</h3>
+      <p class="caption">A date opened before any task is saved. Leaving without text does not keep the date. The plus stays.</p>
+    </article>
+  </div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

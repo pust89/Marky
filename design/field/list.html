@@ -22,6 +22,9 @@
   <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
   <nav class="site-nav" aria-label="Site">
     <a href="index.html">Design system</a>
+    <a href="days.html">Tasks</a>
+    <a href="day.html">Day</a>
+    <a href="task.html">Task</a>
     <a href="list.html" aria-current="page">Notes list</a>
     <a href="note.html">Notes preview</a>
     <a href="search.html">Search</a>
@@ -34,10 +37,10 @@
 <main class="wrap">
   <p class="kicker">Notes list</p>
   <h1>Home</h1>
-  <p class="lede">Where the app opens. Pinned notes stay above the rest, and the rest are ordered by last edit. Search and import are icon buttons. New note is the create button. Switch the theme in the header to see the same screens in dark.</p>
+  <p class="lede">Where the app opens. Pinned notes stay above the rest, and the rest are ordered by last edit. Search and import are icon buttons. New note is the create button, and it sits above the tab bar. The Notes tab is selected. Switch the theme in the header to see the same screens in dark.</p>
   <div class="gallery">
     <article class="specimen">
-      <div class="device"><div class="screen">
+      <div class="device"><div class="screen has-tabs">
         <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
         <div class="scroll with-fab">
           <div class="list-head">
@@ -77,6 +80,10 @@
           </div>
         </div>
         <button class="fab" type="button" aria-label="New note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <nav class="tab-bar" aria-label="Sections">
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab is-selected" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
         <div class="home"><i></i></div>
       </div></div>
       <h3>Populated</h3>
@@ -84,7 +91,7 @@
     </article>
 
     <article class="specimen">
-      <div class="device"><div class="screen">
+      <div class="device"><div class="screen has-tabs">
         <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
         <div class="scroll empty-host">
           <div class="list-head">
@@ -101,6 +108,10 @@
           </div>
         </div>
         <button class="fab" type="button" aria-label="New note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <nav class="tab-bar" aria-label="Sections">
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab is-selected" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
         <div class="home"><i></i></div>
       </div></div>
       <h3>Empty</h3>
@@ -108,7 +119,7 @@
     </article>
 
     <article class="specimen">
-      <div class="device"><div class="screen has-snack">
+      <div class="device"><div class="screen has-tabs has-snack">
         <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
         <div class="scroll with-fab">
           <div class="list-head">
@@ -137,6 +148,10 @@
         </div>
         <div class="snackbar">Couldn’t import that file.</div>
         <button class="fab" type="button" aria-label="New note"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <nav class="tab-bar" aria-label="Sections">
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab is-selected" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
         <div class="home"><i></i></div>
       </div></div>
       <h3>Import failed</h3>

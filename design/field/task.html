@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task · Field · Marky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("theme");
+  var s = localStorage.getItem("marky-field-theme");
+  var sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = (q || s || sys) === "dark" ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Design system</a>
+    <a href="days.html">Tasks</a>
+    <a href="day.html">Day</a>
+    <a href="task.html" aria-current="page">Task</a>
+    <a href="list.html">Notes list</a>
+    <a href="note.html">Notes preview</a>
+    <a href="search.html">Search</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">Task</p>
+  <h1>Plain text</h1>
+  <p class="lede">One task, as ordinary text. There is no Markdown and no formatting toolbar. Delete is the trash icon. The dialog names the first line. Cancel keeps the task. Delete removes it.</p>
+  <div class="gallery">
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="note-bar">
+          <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Delete"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5h14" stroke-linecap="round"/><path d="M9.2 7.5V5.8h5.6V7.5" stroke-linecap="round"/><path d="M7.6 7.5l.7 11h7.4l.7-11" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="scroll">
+          <div class="task-body">
+            <p>Buy coffee beans<span class="caret"></span></p>
+            <p>The riverside stall opens at eight. Get the dark roast if they have it.</p>
+          </div>
+        </div>
+        <div class="keyboard"><span>System keyboard</span><i class="grab"></i></div>
+      </div></div>
+      <h3>Text</h3>
+      <p class="caption">The whole task is plain text. The day list shows only the first line, “Buy coffee beans”.</p>
+    </article>
+
+    <article class="specimen">
+      <div class="device"><div class="screen">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="note-bar">
+          <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.5 6.5 8.5 12l6 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Delete"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5h14" stroke-linecap="round"/><path d="M9.2 7.5V5.8h5.6V7.5" stroke-linecap="round"/><path d="M7.6 7.5l.7 11h7.4l.7-11" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="scroll">
+          <div class="task-body">
+            <p>Buy coffee beans</p>
+            <p>The riverside stall opens at eight. Get the dark roast if they have it.</p>
+          </div>
+        </div>
+        <div class="home"><i></i></div>
+        <div class="overlay">
+          <div class="dialog" role="alertdialog" aria-labelledby="task-del-title" aria-describedby="task-del-body">
+            <h3 id="task-del-title">Delete “Buy coffee beans”?</h3>
+            <p id="task-del-body">This can’t be undone.</p>
+            <div class="dialog-actions">
+              <button class="btn btn-secondary" type="button">Cancel</button>
+              <button class="btn btn-danger" type="button">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <h3>Delete</h3>
+      <p class="caption">The dialog names the first line, “Buy coffee beans”. Cancel leaves the task. Delete removes it and cannot be undone.</p>
+    </article>
+  </div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
