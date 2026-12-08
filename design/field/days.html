@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks · Field · Marky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("theme");
+  var s = localStorage.getItem("marky-field-theme");
+  var sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = (q || s || sys) === "dark" ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><strong>Marky</strong><span>Field</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Design system</a>
+    <a href="days.html" aria-current="page">Tasks</a>
+    <a href="day.html">Day</a>
+    <a href="task.html">Task</a>
+    <a href="list.html">Notes list</a>
+    <a href="note.html">Notes preview</a>
+    <a href="search.html">Search</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme-set="light">Light</button>
+    <button type="button" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="kicker">Tasks</p>
+  <h1>Days</h1>
+  <p class="lede">Dates that already have a task. Today, then upcoming from the nearest day outward, then earlier from the most recent backward. Each row counts done tasks over all tasks that day. The plus opens the system calendar, and a new date is not before today.</p>
+  <div class="gallery">
+    <article class="specimen">
+      <div class="device"><div class="screen has-tabs">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="scroll with-fab">
+          <div class="list-head">
+            <h2 class="list-title">Tasks</h2>
+          </div>
+          <p class="section-label">Today</p>
+          <div class="list">
+            <button class="day-row" type="button"><span class="day-row-label">Today</span><span class="day-row-count">3/5</span></button>
+          </div>
+          <p class="section-label">Upcoming</p>
+          <div class="list">
+            <button class="day-row" type="button"><span class="day-row-label">Tomorrow</span><span class="day-row-count">0/2</span></button>
+            <button class="day-row" type="button"><span class="day-row-label">Wednesday</span><span class="day-row-count">1/1</span></button>
+          </div>
+          <p class="section-label">Earlier</p>
+          <div class="list">
+            <button class="day-row" type="button"><span class="day-row-label">Yesterday</span><span class="day-row-count">2/4</span></button>
+            <button class="day-row" type="button"><span class="day-row-label">Monday</span><span class="day-row-count">4/4</span></button>
+          </div>
+        </div>
+        <button class="fab" type="button" aria-label="Choose a date"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <nav class="tab-bar" aria-label="Sections">
+          <button class="tab is-selected" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Populated</h3>
+      <p class="caption">Today is its own group. Upcoming runs nearest first, earlier runs most recent first. The plus opens the system calendar. A date before today is not created. Choosing a date that already has tasks opens that same list. The Tasks tab is selected.</p>
+    </article>
+
+    <article class="specimen">
+      <div class="device"><div class="screen has-tabs">
+        <div class="status"><span>9:41</span><i class="battery" aria-hidden="true"></i></div>
+        <div class="scroll empty-host">
+          <div class="list-head">
+            <h2 class="list-title">Tasks</h2>
+          </div>
+          <div class="empty">
+            <div class="glyph"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg></div>
+            <h3>No tasks yet</h3>
+            <p>Choose today or a later date.</p>
+          </div>
+        </div>
+        <button class="fab" type="button" aria-label="Choose a date"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>
+        <nav class="tab-bar" aria-label="Sections">
+          <button class="tab is-selected" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+        </nav>
+        <div class="home"><i></i></div>
+      </div></div>
+      <h3>Empty</h3>
+      <p class="caption">No date has a task, so the list is empty. The plus still opens the system calendar, and a date before today is not created.</p>
+    </article>
+  </div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

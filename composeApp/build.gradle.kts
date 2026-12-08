@@ -20,6 +20,9 @@ kotlin {
             implementation(projects.feature.search.domain)
             implementation(projects.feature.search.data)
             implementation(projects.feature.search.presentation)
+            implementation(projects.feature.tasks.domain)
+            implementation(projects.feature.tasks.data)
+            implementation(projects.feature.tasks.presentation)
             implementation(libs.androidx.navigation.compose)
         }
     }

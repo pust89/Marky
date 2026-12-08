@@ -20,6 +20,7 @@ data class NoteRoute(val noteId: String)
 fun NavGraphBuilder.notesGraph(
     navController: NavController,
     onNavigateToSearch: () -> Unit,
+    nested: NavGraphBuilder.() -> Unit = {},
 ) {
     navigation<NotesGraphRoute>(startDestination = NoteListRoute) {
         composable<NoteListRoute> {
@@ -32,5 +33,6 @@ fun NavGraphBuilder.notesGraph(
         composable<NoteRoute> {
             NoteRoot(onBack = { navController.popBackStack() })
         }
+        nested()
     }
 }

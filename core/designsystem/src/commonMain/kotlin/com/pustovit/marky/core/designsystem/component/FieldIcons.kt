@@ -12,6 +12,7 @@ import marky.core.designsystem.generated.resources.ic_note
 import marky.core.designsystem.generated.resources.ic_pin
 import marky.core.designsystem.generated.resources.ic_plus
 import marky.core.designsystem.generated.resources.ic_search
+import marky.core.designsystem.generated.resources.ic_tasks
 import org.jetbrains.compose.resources.painterResource
 
 object FieldIcons {
@@ -24,4 +25,5 @@ object FieldIcons {
     val Pin: Painter @Composable get() = painterResource(Res.drawable.ic_pin)
     val Delete: Painter @Composable get() = painterResource(Res.drawable.ic_delete)
     val Note: Painter @Composable get() = painterResource(Res.drawable.ic_note)
+    val Tasks: Painter @Composable get() = painterResource(Res.drawable.ic_tasks)
 }

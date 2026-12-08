@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tasks_title">Tasks</string>
+    <string name="section_today">Today</string>
+    <string name="section_upcoming">Upcoming</string>
+    <string name="section_earlier">Earlier</string>
+    <string name="empty_days_title">No tasks yet</string>
+    <string name="empty_days_message">Choose today or a later date.</string>
+    <string name="empty_day_title">No tasks yet</string>
+    <string name="empty_day_message">Add one for this day.</string>
+    <string name="label_today">Today</string>
+    <string name="label_tomorrow">Tomorrow</string>
+    <string name="label_yesterday">Yesterday</string>
+    <string name="weekday_monday">Monday</string>
+    <string name="weekday_tuesday">Tuesday</string>
+    <string name="weekday_wednesday">Wednesday</string>
+    <string name="weekday_thursday">Thursday</string>
+    <string name="weekday_friday">Friday</string>
+    <string name="weekday_saturday">Saturday</string>
+    <string name="weekday_sunday">Sunday</string>
+    <string name="month_jan">Jan</string>
+    <string name="month_feb">Feb</string>
+    <string name="month_mar">Mar</string>
+    <string name="month_apr">Apr</string>
+    <string name="month_may">May</string>
+    <string name="month_jun">Jun</string>
+    <string name="month_jul">Jul</string>
+    <string name="month_aug">Aug</string>
+    <string name="month_sep">Sep</string>
+    <string name="month_oct">Oct</string>
+    <string name="month_nov">Nov</string>
+    <string name="month_dec">Dec</string>
+    <string name="full_date">%1$d %2$s %3$d</string>
+    <string name="task_count">%1$d/%2$d</string>
+    <string name="cd_choose_date">Choose a date</string>
+    <string name="cd_new_task">New task</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_mark_done">Mark done</string>
+    <string name="cd_mark_not_done">Mark not done</string>
+    <string name="delete_named">Delete “%1$s”?</string>
+    <string name="delete_body">This can’t be undone.</string>
+</resources>
