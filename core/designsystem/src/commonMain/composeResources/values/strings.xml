@@ -7,6 +7,7 @@
     <string name="cd_new_note">New note</string>
     <string name="tab_tasks">Tasks</string>
     <string name="tab_notes">Notes</string>
+    <string name="tab_weather">Погода</string>
     <string name="cd_heading">Heading</string>
     <string name="cd_bold">Bold</string>
     <string name="cd_italic">Italic</string>

@@ -29,6 +29,9 @@ import com.pustovit.marky.feature.tasks.presentation.navigation.DayRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.TaskRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.TasksGraphRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.tasksGraph
+import com.pustovit.marky.feature.weather.presentation.navigation.WeatherGraphRoute
+import com.pustovit.marky.feature.weather.presentation.navigation.WeatherRoute
+import com.pustovit.marky.feature.weather.presentation.navigation.weatherGraph
 
 @Composable
 fun App() {
@@ -43,6 +46,7 @@ fun App() {
             noteList = destination?.hasRoute<NoteListRoute>() == true,
             note = destination?.hasRoute<NoteRoute>() == true,
             search = destination?.hasRoute<SearchRoute>() == true,
+            weather = destination?.hasRoute<WeatherRoute>() == true,
         )
         val colors = LocalFieldColors.current
         Column(
@@ -65,12 +69,15 @@ fun App() {
                     )
                 }
                 tasksGraph(navController)
+                weatherGraph()
             }
-            if (screen != null && tabBarVisible(screen)) {
+            val tab = screen?.let(::selectedTab)
+            if (tab != null) {
                 MainTabBar(
-                    selected = if (screen == ShellScreen.DayList) MainTab.Tasks else MainTab.Notes,
+                    selected = tab,
                     onTasksClick = { openTab(navController, TasksGraphRoute) },
                     onNotesClick = { openTab(navController, NotesGraphRoute) },
+                    onWeatherClick = { openTab(navController, WeatherGraphRoute) },
                     modifier = Modifier.navigationBarsPadding(),
                 )
             }
@@ -95,14 +102,19 @@ enum class ShellScreen {
     NoteList,
     Note,
     Search,
+    Weather,
 }
 
-fun tabBarVisible(screen: ShellScreen): Boolean {
+fun selectedTab(screen: ShellScreen): MainTab? {
     return when (screen) {
-        ShellScreen.DayList, ShellScreen.NoteList -> true
-        ShellScreen.Day, ShellScreen.Task, ShellScreen.Note, ShellScreen.Search -> false
+        ShellScreen.DayList -> MainTab.Tasks
+        ShellScreen.NoteList -> MainTab.Notes
+        ShellScreen.Weather -> MainTab.Weather
+        ShellScreen.Day, ShellScreen.Task, ShellScreen.Note, ShellScreen.Search -> null
     }
 }
+
+fun tabBarVisible(screen: ShellScreen): Boolean = selectedTab(screen) != null
 
 fun shellScreenOf(
     dayList: Boolean,
@@ -111,6 +123,7 @@ fun shellScreenOf(
     noteList: Boolean,
     note: Boolean,
     search: Boolean,
+    weather: Boolean,
 ): ShellScreen? {
     return when {
         dayList -> ShellScreen.DayList
@@ -119,6 +132,7 @@ fun shellScreenOf(
         noteList -> ShellScreen.NoteList
         note -> ShellScreen.Note
         search -> ShellScreen.Search
+        weather -> ShellScreen.Weather
         else -> null
     }
 }

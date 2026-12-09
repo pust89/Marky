@@ -30,11 +30,13 @@ import com.pustovit.marky.core.designsystem.theme.rememberPreviewPressed
 import marky.core.designsystem.generated.resources.Res
 import marky.core.designsystem.generated.resources.tab_notes
 import marky.core.designsystem.generated.resources.tab_tasks
+import marky.core.designsystem.generated.resources.tab_weather
 import org.jetbrains.compose.resources.stringResource
 
 enum class MainTab {
     Tasks,
     Notes,
+    Weather,
 }
 
 @Composable
@@ -42,9 +44,11 @@ fun MainTabBar(
     selected: MainTab,
     onTasksClick: () -> Unit,
     onNotesClick: () -> Unit,
+    onWeatherClick: () -> Unit,
     modifier: Modifier = Modifier,
     tasksInteractionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     notesInteractionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    weatherInteractionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     val colors = LocalFieldColors.current
     Column(modifier = modifier.fillMaxWidth().background(colors.surface)) {
@@ -72,6 +76,14 @@ fun MainTabBar(
             selected = selected == MainTab.Notes,
             onClick = onNotesClick,
             interactionSource = notesInteractionSource,
+            modifier = Modifier.weight(1f),
+        )
+        TabButton(
+            label = stringResource(Res.string.tab_weather),
+            icon = FieldIcons.Sun,
+            selected = selected == MainTab.Weather,
+            onClick = onWeatherClick,
+            interactionSource = weatherInteractionSource,
             modifier = Modifier.weight(1f),
         )
         }
@@ -118,7 +130,7 @@ private fun TabButton(
 @Composable
 private fun MainTabBarTasksPreview() {
     FieldPreview {
-        MainTabBar(selected = MainTab.Tasks, onTasksClick = {}, onNotesClick = {})
+        MainTabBar(selected = MainTab.Tasks, onTasksClick = {}, onNotesClick = {}, onWeatherClick = {})
     }
 }
 
@@ -126,7 +138,7 @@ private fun MainTabBarTasksPreview() {
 @Composable
 private fun MainTabBarTasksDarkPreview() {
     FieldPreview(darkTheme = true) {
-        MainTabBar(selected = MainTab.Tasks, onTasksClick = {}, onNotesClick = {})
+        MainTabBar(selected = MainTab.Tasks, onTasksClick = {}, onNotesClick = {}, onWeatherClick = {})
     }
 }
 
@@ -134,7 +146,7 @@ private fun MainTabBarTasksDarkPreview() {
 @Composable
 private fun MainTabBarNotesPreview() {
     FieldPreview {
-        MainTabBar(selected = MainTab.Notes, onTasksClick = {}, onNotesClick = {})
+        MainTabBar(selected = MainTab.Notes, onTasksClick = {}, onNotesClick = {}, onWeatherClick = {})
     }
 }
 
@@ -142,7 +154,23 @@ private fun MainTabBarNotesPreview() {
 @Composable
 private fun MainTabBarNotesDarkPreview() {
     FieldPreview(darkTheme = true) {
-        MainTabBar(selected = MainTab.Notes, onTasksClick = {}, onNotesClick = {})
+        MainTabBar(selected = MainTab.Notes, onTasksClick = {}, onNotesClick = {}, onWeatherClick = {})
+    }
+}
+
+@Preview(name = "Weather selected")
+@Composable
+private fun MainTabBarWeatherPreview() {
+    FieldPreview {
+        MainTabBar(selected = MainTab.Weather, onTasksClick = {}, onNotesClick = {}, onWeatherClick = {})
+    }
+}
+
+@Preview(name = "Weather selected, dark")
+@Composable
+private fun MainTabBarWeatherDarkPreview() {
+    FieldPreview(darkTheme = true) {
+        MainTabBar(selected = MainTab.Weather, onTasksClick = {}, onNotesClick = {}, onWeatherClick = {})
     }
 }
 
@@ -154,6 +182,7 @@ private fun MainTabBarPressedPreview() {
             selected = MainTab.Tasks,
             onTasksClick = {},
             onNotesClick = {},
+            onWeatherClick = {},
             tasksInteractionSource = rememberPreviewPressed(),
         )
     }

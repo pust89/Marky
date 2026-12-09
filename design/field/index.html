@@ -28,6 +28,7 @@
     <a href="list.html">Notes list</a>
     <a href="note.html">Notes preview</a>
     <a href="search.html">Search</a>
+    <a href="weather.html">Weather</a>
   </nav>
   <div class="theme-switch" role="group" aria-label="Theme">
     <button type="button" data-theme-set="light">Light</button>
@@ -37,7 +38,7 @@
 <main class="wrap">
   <p class="kicker">Design system</p>
   <h1>Field</h1>
-  <p class="lede">The phone UI for Marky on iOS and Android. One set of tokens, one set of components. The screens under Tasks, Day, Task, Notes list, Notes preview, and Search are built only from what is on this page. Light and Dark in the header restyle every specimen and every screen. In the app, the theme follows the system.</p>
+  <p class="lede">The phone UI for Marky on iOS and Android. One set of tokens, one set of components. The screens under Tasks, Day, Task, Notes list, Notes preview, Search, and Weather are built only from what is on this page. Light and Dark in the header restyle every specimen and every screen. In the app, the theme follows the system.</p>
   <nav class="toc" aria-label="On this page">
     <a href="#color">Color</a>
     <a href="#type">Type</a>
@@ -177,6 +178,7 @@
       <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Delete"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5h14" stroke-linecap="round"/><path d="M9.2 7.5V5.8h5.6V7.5" stroke-linecap="round"/><path d="M7.6 7.5l.7 11h7.4l.7-11" stroke-linejoin="round"/></svg></button><span>Delete</span></div>
       <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Tasks"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg></button><span>Tasks</span></div>
       <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Notes"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg></button><span>Notes</span></div>
+      <div class="icon-cell"><button class="icon-btn" type="button" aria-label="Sun"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.25"/><path d="M17.5 12h3.1M15.9 8.1 18.1 5.9M12 6.5V3.4M8.1 8.1 5.9 5.9M6.5 12H3.4M8.1 15.9 5.9 18.1M12 17.5v3.1M15.9 15.9 18.1 18.1" stroke-linecap="round"/></svg></button><span>Sun</span></div>
     </div>
   </section>
 
@@ -367,12 +369,13 @@
 
   <section class="block" id="tabs">
     <h2>Tab bar</h2>
-    <p>Two tabs on the tasks list and the notes list: Tasks and Notes. The selected tab is sage text. The bar is hidden on a day, a task, a note, and search. The create button sits above it.</p>
+    <p>Three tabs on the tasks list, the notes list, and weather: Tasks, Notes, and Погода. The selected tab is sage text. The bar is hidden on a day, a task, a note, and search. The create button sits above it.</p>
     <div class="stage">
       <figure class="state">
         <nav class="tab-bar" aria-label="Tasks selected">
           <button class="tab is-selected" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
           <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.25"/><path d="M17.5 12h3.1M15.9 8.1 18.1 5.9M12 6.5V3.4M8.1 8.1 5.9 5.9M6.5 12H3.4M8.1 15.9 5.9 18.1M12 17.5v3.1M15.9 15.9 18.1 18.1" stroke-linecap="round"/></svg><span>Погода</span></button>
         </nav>
         <figcaption><strong>Tasks selected</strong></figcaption>
       </figure>
@@ -380,13 +383,23 @@
         <nav class="tab-bar" aria-label="Notes selected">
           <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
           <button class="tab is-selected" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.25"/><path d="M17.5 12h3.1M15.9 8.1 18.1 5.9M12 6.5V3.4M8.1 8.1 5.9 5.9M6.5 12H3.4M8.1 15.9 5.9 18.1M12 17.5v3.1M15.9 15.9 18.1 18.1" stroke-linecap="round"/></svg><span>Погода</span></button>
         </nav>
         <figcaption><strong>Notes selected</strong></figcaption>
+      </figure>
+      <figure class="state">
+        <nav class="tab-bar" aria-label="Weather selected">
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+          <button class="tab is-selected" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.25"/><path d="M17.5 12h3.1M15.9 8.1 18.1 5.9M12 6.5V3.4M8.1 8.1 5.9 5.9M6.5 12H3.4M8.1 15.9 5.9 18.1M12 17.5v3.1M15.9 15.9 18.1 18.1" stroke-linecap="round"/></svg><span>Погода</span></button>
+        </nav>
+        <figcaption><strong>Погода selected</strong></figcaption>
       </figure>
       <figure class="state">
         <nav class="tab-bar" aria-label="Tasks pressed">
           <button class="tab is-selected is-pressed" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4.25" width="6" height="6" rx="1.5"/><path d="M13.25 7.25h6.5" stroke-linecap="round"/><rect x="4" y="13.75" width="6" height="6" rx="1.5"/><path d="M13.25 16.75h6.5" stroke-linecap="round"/></svg><span>Tasks</span></button>
           <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4.5h7l3 3V19.5H7z" stroke-linejoin="round"/><path d="M14 4.5V8h3" stroke-linejoin="round"/></svg><span>Notes</span></button>
+          <button class="tab" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.25"/><path d="M17.5 12h3.1M15.9 8.1 18.1 5.9M12 6.5V3.4M8.1 8.1 5.9 5.9M6.5 12H3.4M8.1 15.9 5.9 18.1M12 17.5v3.1M15.9 15.9 18.1 18.1" stroke-linecap="round"/></svg><span>Погода</span></button>
         </nav>
         <figcaption><strong>Pressed</strong></figcaption>
       </figure>

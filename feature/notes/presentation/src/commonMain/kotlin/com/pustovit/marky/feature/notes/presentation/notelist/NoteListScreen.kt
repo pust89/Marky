@@ -355,6 +355,7 @@ private fun NoteListScreenPreview(state: NoteListState) {
             selected = MainTab.Notes,
             onTasksClick = {},
             onNotesClick = {},
+            onWeatherClick = {},
         )
     }
 }
