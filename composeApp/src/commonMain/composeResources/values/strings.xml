@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="weather_title">Погода</string>
-    <string name="weather_body">Будет в следующем релизе</string>
     <string name="cancel">Cancel</string>
     <string name="cd_search">Search</string>
     <string name="pin">Pin</string>

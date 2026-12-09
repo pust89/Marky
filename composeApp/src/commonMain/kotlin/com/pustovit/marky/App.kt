@@ -29,9 +29,9 @@ import com.pustovit.marky.feature.tasks.presentation.navigation.DayRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.TaskRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.TasksGraphRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.tasksGraph
-import com.pustovit.marky.weather.WeatherGraphRoute
-import com.pustovit.marky.weather.WeatherRoute
-import com.pustovit.marky.weather.weatherGraph
+import com.pustovit.marky.feature.weather.presentation.navigation.WeatherGraphRoute
+import com.pustovit.marky.feature.weather.presentation.navigation.WeatherRoute
+import com.pustovit.marky.feature.weather.presentation.navigation.weatherGraph
 
 @Composable
 fun App() {
