@@ -5,10 +5,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -17,16 +20,16 @@ import com.pustovit.marky.core.designsystem.component.MainTab
 import com.pustovit.marky.core.designsystem.component.MainTabBar
 import com.pustovit.marky.core.designsystem.theme.FieldTheme
 import com.pustovit.marky.core.designsystem.theme.LocalFieldColors
-import com.pustovit.marky.feature.notes.presentation.navigation.NoteRoute
+import com.pustovit.marky.deeplink.MarkyDeepLinks
+import com.pustovit.marky.deeplink.attachMarkyDeeplinkHandler
+import com.pustovit.marky.deeplink.markyDeeplinkHandler
 import com.pustovit.marky.feature.notes.presentation.navigation.NoteListRoute
+import com.pustovit.marky.feature.notes.presentation.navigation.NoteRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.NotesGraphRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.notesGraph
 import com.pustovit.marky.feature.search.presentation.navigation.SearchGraphRoute
-import com.pustovit.marky.feature.search.presentation.navigation.SearchRoute
 import com.pustovit.marky.feature.search.presentation.navigation.searchGraph
 import com.pustovit.marky.feature.tasks.presentation.navigation.DayListRoute
-import com.pustovit.marky.feature.tasks.presentation.navigation.DayRoute
-import com.pustovit.marky.feature.tasks.presentation.navigation.TaskRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.TasksGraphRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.tasksGraph
 import com.pustovit.marky.feature.weather.presentation.navigation.WeatherGraphRoute
@@ -37,17 +40,9 @@ import com.pustovit.marky.feature.weather.presentation.navigation.weatherGraph
 fun App() {
     FieldTheme {
         val navController = rememberNavController()
+        val handler = remember(navController) { navController.markyDeeplinkHandler() }
         val entry by navController.currentBackStackEntryAsState()
         val destination = entry?.destination
-        val screen = shellScreenOf(
-            dayList = destination?.hasRoute<DayListRoute>() == true,
-            day = destination?.hasRoute<DayRoute>() == true,
-            task = destination?.hasRoute<TaskRoute>() == true,
-            noteList = destination?.hasRoute<NoteListRoute>() == true,
-            note = destination?.hasRoute<NoteRoute>() == true,
-            search = destination?.hasRoute<SearchRoute>() == true,
-            weather = destination?.hasRoute<WeatherRoute>() == true,
-        )
         val colors = LocalFieldColors.current
         Column(
             modifier = Modifier
@@ -62,16 +57,28 @@ fun App() {
                 notesGraph(
                     navController = navController,
                     onNavigateToSearch = { navController.navigate(SearchGraphRoute) },
+                    noteListDeepLinks = MarkyDeepLinks.noteList,
+                    noteDeepLinks = MarkyDeepLinks.note,
                 ) {
                     searchGraph(
                         navController = navController,
                         onNavigateToNote = { noteId -> navController.navigate(NoteRoute(noteId)) },
+                        deepLinks = MarkyDeepLinks.search,
                     )
                 }
-                tasksGraph(navController)
-                weatherGraph()
+                tasksGraph(
+                    navController = navController,
+                    dayListDeepLinks = MarkyDeepLinks.dayList,
+                    dayDeepLinks = MarkyDeepLinks.day,
+                    taskDeepLinks = MarkyDeepLinks.task,
+                )
+                weatherGraph(deepLinks = MarkyDeepLinks.weather)
             }
-            val tab = screen?.let(::selectedTab)
+            DisposableEffect(handler) {
+                val detach = attachMarkyDeeplinkHandler(handler)
+                onDispose { detach() }
+            }
+            val tab = getSelectedTab(destination)
             if (tab != null) {
                 MainTabBar(
                     selected = tab,
@@ -95,46 +102,11 @@ private inline fun <reified T : Any> openTab(navController: NavController, route
     }
 }
 
-enum class ShellScreen {
-    DayList,
-    Day,
-    Task,
-    NoteList,
-    Note,
-    Search,
-    Weather,
-}
-
-fun selectedTab(screen: ShellScreen): MainTab? {
-    return when (screen) {
-        ShellScreen.DayList -> MainTab.Tasks
-        ShellScreen.NoteList -> MainTab.Notes
-        ShellScreen.Weather -> MainTab.Weather
-        ShellScreen.Day, ShellScreen.Task, ShellScreen.Note, ShellScreen.Search -> null
-    }
-}
-
-fun tabBarVisible(screen: ShellScreen): Boolean = selectedTab(screen) != null
-
-fun shellScreenOf(
-    dayList: Boolean,
-    day: Boolean,
-    task: Boolean,
-    noteList: Boolean,
-    note: Boolean,
-    search: Boolean,
-    weather: Boolean,
-): ShellScreen? {
-    return when {
-        dayList -> ShellScreen.DayList
-        day -> ShellScreen.Day
-        task -> ShellScreen.Task
-        noteList -> ShellScreen.NoteList
-        note -> ShellScreen.Note
-        search -> ShellScreen.Search
-        weather -> ShellScreen.Weather
-        else -> null
-    }
+fun getSelectedTab(destination: NavDestination?): MainTab? = when {
+    destination?.hasRoute<DayListRoute>() == true -> MainTab.Tasks
+    destination?.hasRoute<NoteListRoute>() == true -> MainTab.Notes
+    destination?.hasRoute<WeatherRoute>() == true -> MainTab.Weather
+    else -> null
 }
 
 @Preview

@@ -1,74 +1,46 @@
 package com.pustovit.marky
 
+import androidx.navigation.NavDestination
+import androidx.navigation.serialization.generateHashCode
 import assertk.assertThat
 import assertk.assertions.isEqualTo
-import assertk.assertions.isFalse
 import assertk.assertions.isNull
-import assertk.assertions.isTrue
 import com.pustovit.marky.core.designsystem.component.MainTab
+import com.pustovit.marky.feature.notes.presentation.navigation.NoteListRoute
+import com.pustovit.marky.feature.notes.presentation.navigation.NoteRoute
+import com.pustovit.marky.feature.tasks.presentation.navigation.DayListRoute
+import com.pustovit.marky.feature.weather.presentation.navigation.WeatherRoute
 import kotlin.test.Test
+import kotlinx.serialization.serializer
 
 class TabBarVisibilityTest {
     @Test
-    fun `each root shows its own tab`() {
-        assertThat(selectedTab(ShellScreen.DayList)).isEqualTo(MainTab.Tasks)
-        assertThat(selectedTab(ShellScreen.NoteList)).isEqualTo(MainTab.Notes)
-        assertThat(selectedTab(ShellScreen.Weather)).isEqualTo(MainTab.Weather)
-        assertThat(tabBarVisible(ShellScreen.DayList)).isTrue()
-        assertThat(tabBarVisible(ShellScreen.NoteList)).isTrue()
-        assertThat(tabBarVisible(ShellScreen.Weather)).isTrue()
+    fun `day list route selects the tasks tab`() {
+        assertThat(getSelectedTab(destinationFor<DayListRoute>())).isEqualTo(MainTab.Tasks)
     }
 
     @Test
-    fun `nested screens hide the bar and select nothing`() {
-        listOf(ShellScreen.Day, ShellScreen.Task, ShellScreen.Note, ShellScreen.Search).forEach { screen ->
-            assertThat(tabBarVisible(screen)).isFalse()
-            assertThat(selectedTab(screen)).isNull()
-        }
+    fun `note list route selects the notes tab`() {
+        assertThat(getSelectedTab(destinationFor<NoteListRoute>())).isEqualTo(MainTab.Notes)
     }
 
     @Test
-    fun `a weather destination is the weather screen`() {
-        assertThat(
-            shellScreenOf(
-                dayList = false,
-                day = false,
-                task = false,
-                noteList = false,
-                note = false,
-                search = false,
-                weather = true,
-            ),
-        ).isEqualTo(ShellScreen.Weather)
+    fun `weather route selects the weather tab`() {
+        assertThat(getSelectedTab(destinationFor<WeatherRoute>())).isEqualTo(MainTab.Weather)
     }
 
     @Test
-    fun `no matching destination is not a tab`() {
-        assertThat(
-            shellScreenOf(
-                dayList = false,
-                day = false,
-                task = false,
-                noteList = false,
-                note = false,
-                search = false,
-                weather = false,
-            ),
-        ).isNull()
+    fun `a note detail route selects nothing`() {
+        assertThat(getSelectedTab(destinationFor<NoteRoute>())).isNull()
     }
 
     @Test
-    fun `a day still wins when weather is also reported`() {
-        assertThat(
-            shellScreenOf(
-                dayList = false,
-                day = true,
-                task = false,
-                noteList = false,
-                note = false,
-                search = false,
-                weather = true,
-            ),
-        ).isEqualTo(ShellScreen.Day)
+    fun `no destination selects nothing`() {
+        assertThat(getSelectedTab(null)).isNull()
     }
 }
+
+private inline fun <reified T : Any> destinationFor(): NavDestination =
+    NavDestination(navigatorName = "test").apply {
+        id = serializer<T>().generateHashCode()
+    }
