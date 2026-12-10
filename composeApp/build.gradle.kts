@@ -25,6 +25,7 @@ kotlin {
             implementation(projects.feature.tasks.data)
             implementation(projects.feature.tasks.presentation)
             implementation(projects.feature.weather.presentation)
+            implementation(projects.feature.settings)
             implementation(libs.androidx.navigation.compose)
             implementation(libs.kotlinx.serialization.json)
         }

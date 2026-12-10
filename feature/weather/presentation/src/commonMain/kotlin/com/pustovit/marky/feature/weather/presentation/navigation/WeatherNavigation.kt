@@ -14,17 +14,19 @@ data object WeatherGraphRoute
 data object WeatherRoute
 
 fun NavGraphBuilder.weatherGraph(
+    onOpenSettings: () -> Unit,
     deepLinks: List<NavDeepLink> = emptyList(),
 ) {
-    weatherDestinations(deepLinks)
+    weatherDestinations(onOpenSettings, deepLinks)
 }
 
 internal fun NavGraphBuilder.weatherDestinations(
+    onOpenSettings: () -> Unit,
     deepLinks: List<NavDeepLink> = emptyList(),
 ) {
     navigation<WeatherGraphRoute>(startDestination = WeatherRoute) {
         composable<WeatherRoute>(deepLinks = deepLinks) {
-            WeatherRoot()
+            WeatherRoot(onOpenSettings = onOpenSettings)
         }
     }
 }

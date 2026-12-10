@@ -28,6 +28,8 @@ import com.pustovit.marky.feature.notes.presentation.navigation.NoteRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.NotesGraphRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.notesGraph
 import com.pustovit.marky.feature.search.presentation.navigation.SearchGraphRoute
+import com.pustovit.marky.feature.settings.navigation.SettingsGraphRoute
+import com.pustovit.marky.feature.settings.navigation.settingsGraph
 import com.pustovit.marky.feature.search.presentation.navigation.searchGraph
 import com.pustovit.marky.feature.tasks.presentation.navigation.DayListRoute
 import com.pustovit.marky.feature.tasks.presentation.navigation.TasksGraphRoute
@@ -72,7 +74,11 @@ fun App() {
                     dayDeepLinks = MarkyDeepLinks.day,
                     taskDeepLinks = MarkyDeepLinks.task,
                 )
-                weatherGraph(deepLinks = MarkyDeepLinks.weather)
+                weatherGraph(
+                    onOpenSettings = { navController.navigate(SettingsGraphRoute) },
+                    deepLinks = MarkyDeepLinks.weather,
+                )
+                settingsGraph(navController)
             }
             DisposableEffect(handler) {
                 val detach = attachMarkyDeeplinkHandler(handler)
