@@ -57,6 +57,5 @@ class DeeplinkRelayTest {
     private fun handler(calls: MutableList<String>): MarkyDeeplinkHandler = MarkyDeeplinkHandler(
         setStart = {},
         handleDeepLink = { calls += it; true },
-        openNotes = {},
     )
 }

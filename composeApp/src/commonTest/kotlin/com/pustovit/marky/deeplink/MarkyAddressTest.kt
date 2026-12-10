@@ -7,58 +7,58 @@ import kotlin.test.Test
 class MarkyAddressTest {
     @Test
     fun `notes address stays the notes list`() {
-        assertThat(normalizeMarkyAddress("marky://notes")).isEqualTo(MARKY_NOTES)
+        assertThat(addressHandledFor("marky://notes")).isEqualTo(MARKY_NOTES)
     }
 
     @Test
     fun `a note id is kept`() {
-        assertThat(normalizeMarkyAddress("marky://notes/gone")).isEqualTo("$MARKY_NOTES/gone")
-        assertThat(normalizeMarkyAddress("marky://notes/market")).isEqualTo("$MARKY_NOTES/market")
+        assertThat(addressHandledFor("marky://notes/gone")).isEqualTo("$MARKY_NOTES/gone")
+        assertThat(addressHandledFor("marky://notes/market")).isEqualTo("$MARKY_NOTES/market")
     }
 
     @Test
     fun `an empty note id becomes the notes list`() {
-        assertThat(normalizeMarkyAddress("marky://notes/")).isEqualTo(MARKY_NOTES)
+        assertThat(addressHandledFor("marky://notes/")).isEqualTo(MARKY_NOTES)
     }
 
     @Test
     fun `a null byte id is not empty`() {
-        assertThat(normalizeMarkyAddress("marky://notes/%00")).isEqualTo("$MARKY_NOTES/%00")
+        assertThat(addressHandledFor("marky://notes/%00")).isEqualTo("$MARKY_NOTES/%00")
     }
 
     @Test
     fun `search address stays search`() {
-        assertThat(normalizeMarkyAddress("marky://search")).isEqualTo(MARKY_SEARCH)
-        assertThat(normalizeMarkyAddress("marky://search/")).isEqualTo(MARKY_SEARCH)
+        assertThat(addressHandledFor("marky://search")).isEqualTo(MARKY_SEARCH)
+        assertThat(addressHandledFor("marky://search/")).isEqualTo(MARKY_SEARCH)
     }
 
     @Test
     fun `weather address stays weather`() {
-        assertThat(normalizeMarkyAddress("marky://weather")).isEqualTo(MARKY_WEATHER)
-        assertThat(normalizeMarkyAddress("marky://weather/")).isEqualTo(MARKY_WEATHER)
+        assertThat(addressHandledFor("marky://weather")).isEqualTo(MARKY_WEATHER)
+        assertThat(addressHandledFor("marky://weather/")).isEqualTo(MARKY_WEATHER)
     }
 
     @Test
     fun `tasks address stays the day list`() {
-        assertThat(normalizeMarkyAddress("marky://tasks")).isEqualTo(MARKY_TASKS)
-        assertThat(normalizeMarkyAddress("marky://tasks/")).isEqualTo(MARKY_TASKS)
+        assertThat(addressHandledFor("marky://tasks")).isEqualTo(MARKY_TASKS)
+        assertThat(addressHandledFor("marky://tasks/")).isEqualTo(MARKY_TASKS)
     }
 
     @Test
     fun `a calendar date stays the day`() {
-        assertThat(normalizeMarkyAddress("marky://tasks/2026-12-09")).isEqualTo("$MARKY_TASKS/2026-12-09")
-        assertThat(normalizeMarkyAddress("marky://tasks/2024-02-29")).isEqualTo("$MARKY_TASKS/2024-02-29")
+        assertThat(addressHandledFor("marky://tasks/2026-12-09")).isEqualTo("$MARKY_TASKS/2026-12-09")
+        assertThat(addressHandledFor("marky://tasks/2024-02-29")).isEqualTo("$MARKY_TASKS/2024-02-29")
     }
 
     @Test
     fun `a task id stays with its date`() {
-        assertThat(normalizeMarkyAddress("marky://tasks/2026-12-09/buy-milk"))
+        assertThat(addressHandledFor("marky://tasks/2026-12-09/buy-milk"))
             .isEqualTo("$MARKY_TASKS/2026-12-09/buy-milk")
     }
 
     @Test
     fun `an empty task id becomes the day`() {
-        assertThat(normalizeMarkyAddress("marky://tasks/2026-12-09/"))
+        assertThat(addressHandledFor("marky://tasks/2026-12-09/"))
             .isEqualTo("$MARKY_TASKS/2026-12-09")
     }
 
@@ -72,7 +72,7 @@ class MarkyAddressTest {
             "marky://tasks/2026-12-9",
             "marky://tasks/0000-01-01",
         ).forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to MARKY_TASKS)
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to MARKY_TASKS)
         }
     }
 
@@ -85,26 +85,26 @@ class MarkyAddressTest {
             "marky://weather?q=1#now" to MARKY_WEATHER,
             "marky://notes?x=/tasks/2026-12-09" to MARKY_NOTES,
         ).forEach { (raw, address) ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to address)
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to address)
         }
     }
 
     @Test
     fun `an unknown host is rejected`() {
         listOf("marky://other", "marky://example.com/notes", "marky://Notes", "marky://Weather").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to null)
         }
     }
 
     @Test
     fun `the scheme is case insensitive`() {
-        assertThat(normalizeMarkyAddress("MARKY://weather")).isEqualTo(MARKY_WEATHER)
+        assertThat(addressHandledFor("MARKY://weather")).isEqualTo(MARKY_WEATHER)
     }
 
     @Test
     fun `a foreign scheme is rejected`() {
         listOf("https://notes", "marky:notes", "://notes", "").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to null)
         }
     }
 
@@ -117,57 +117,57 @@ class MarkyAddressTest {
             "marky://weather/now",
             "marky://tasks/2026-12-09/buy-milk/extra",
         ).forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to null)
         }
     }
 
     @Test
     fun `a port or userinfo is rejected`() {
         listOf("marky://notes:443", "marky://user@notes", "marky:///notes").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to null)
         }
     }
 
     @Test
     fun `surrounding whitespace is ignored`() {
-        assertThat(normalizeMarkyAddress("  marky://weather\n")).isEqualTo(MARKY_WEATHER)
+        assertThat(addressHandledFor("  marky://weather\n")).isEqualTo(MARKY_WEATHER)
     }
 
     @Test
     fun `a percent-encoded note id is decoded`() {
-        assertThat(normalizeMarkyAddress("marky://notes/buy%2Dmilk")).isEqualTo("$MARKY_NOTES/buy-milk")
+        assertThat(addressHandledFor("marky://notes/buy%2Dmilk")).isEqualTo("$MARKY_NOTES/buy-milk")
     }
 
     @Test
     fun `a slash inside an id stays one segment`() {
-        assertThat(normalizeMarkyAddress("marky://notes/%2F")).isEqualTo("$MARKY_NOTES/%2F")
+        assertThat(addressHandledFor("marky://notes/%2F")).isEqualTo("$MARKY_NOTES/%2F")
     }
 
     @Test
     fun `a space in an id is encoded`() {
-        assertThat(normalizeMarkyAddress("marky://notes/a%20b")).isEqualTo("$MARKY_NOTES/a%20b")
+        assertThat(addressHandledFor("marky://notes/a%20b")).isEqualTo("$MARKY_NOTES/a%20b")
     }
 
     @Test
     fun `plus in an id is not a space`() {
-        assertThat(normalizeMarkyAddress("marky://notes/a+b")).isEqualTo("$MARKY_NOTES/a%2Bb")
+        assertThat(addressHandledFor("marky://notes/a+b")).isEqualTo("$MARKY_NOTES/a%2Bb")
     }
 
     @Test
     fun `an emoji id is preserved as one segment`() {
-        assertThat(normalizeMarkyAddress("marky://notes/😀")).isEqualTo("$MARKY_NOTES/%F0%9F%98%80")
+        assertThat(addressHandledFor("marky://notes/😀")).isEqualTo("$MARKY_NOTES/%F0%9F%98%80")
     }
 
     @Test
     fun `a non latin id is preserved as one segment`() {
-        assertThat(normalizeMarkyAddress("marky://notes/заметка"))
+        assertThat(addressHandledFor("marky://notes/заметка"))
             .isEqualTo("$MARKY_NOTES/%D0%B7%D0%B0%D0%BC%D0%B5%D1%82%D0%BA%D0%B0")
     }
 
     @Test
     fun `malformed percent encoding is rejected`() {
         listOf("marky://notes/%", "marky://notes/%ZZ", "marky://notes/%FF").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to null)
         }
     }
 
@@ -178,8 +178,8 @@ class MarkyAddressTest {
             "marky://tasks/2026-13-40/buy-milk",
             "marky://notes/a%20b",
         ).forEach { raw ->
-            val once = checkNotNull(normalizeMarkyAddress(raw))
-            assertThat(raw to normalizeMarkyAddress(once)).isEqualTo(raw to once)
+            val once = checkNotNull(addressHandledFor(raw))
+            assertThat(raw to addressHandledFor(once)).isEqualTo(raw to once)
         }
     }
 }

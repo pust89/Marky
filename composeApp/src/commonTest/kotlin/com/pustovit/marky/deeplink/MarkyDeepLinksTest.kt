@@ -18,20 +18,16 @@ class MarkyDeepLinksTest {
 
     @Test
     fun `each normalized address matches exactly one leaf`() {
-        listOf(
-            "marky://notes",
-            "marky://notes/gone",
-            "marky://search",
-            "marky://tasks",
-            "marky://tasks/2026-12-09",
-            "marky://tasks/2026-12-09/buy-milk",
-            "marky://weather",
-            "marky://tasks/2026-13-40",
-            "marky://tasks/2026-13-40/buy-milk",
-        ).forEach { raw ->
-            val address = checkNotNull(normalizeMarkyAddress(raw))
+        validMarkyAddresses().forEach { (raw, address, _) ->
             val matches = leafPatterns().count { pattern -> pattern.matches(address) }
             assertThat(raw to matches).isEqualTo(raw to 1)
+        }
+    }
+
+    @Test
+    fun `a rejected address is not opened as a leaf`() {
+        rejectedMarkyAddresses().forEach { raw ->
+            assertThat(raw to addressHandledFor(raw)).isEqualTo(raw to null)
         }
     }
 

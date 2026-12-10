@@ -19,12 +19,10 @@ import com.pustovit.marky.feature.weather.presentation.navigation.WeatherGraphRo
  *
  * @param setStart подменяет стартовое назначение графа на вкладку.
  * @param handleDeepLink передаёт уже нормализованный адрес в навигацию. `true` — маршрут найден.
- * @param openNotes открывает список заметок, если навигация адрес не приняла.
  */
 internal class MarkyDeeplinkHandler(
     private val setStart: (MainTab) -> Unit,
     private val handleDeepLink: (String) -> Boolean,
-    private val openNotes: () -> Unit,
 ) {
     /**
      * Обрабатывает одну сырую ссылку.
@@ -33,16 +31,15 @@ internal class MarkyDeeplinkHandler(
      * Пробелы по краям, query и fragment снимает [normalizeMarkyAddress].
      * Если адрес не собран, метод выходит и не трогает граф.
      * Иначе ставит вкладку адреса, один раз вызывает [handleDeepLink] и возвращает старт на [MainTab.Notes].
-     * Когда навигация вернула `false`, вызывает [openNotes].
+     * Если навигация вернула `false`, другого перехода нет.
      */
     fun open(raw: String?) {
         if (raw == null) return
         val address = normalizeMarkyAddress(raw) ?: return
         // handleDeepLink rebuilds the stack from the graph start, so the link's tab is selected first.
         setStart(tabOfMarkyAddress(address))
-        val handled = handleDeepLink(address)
+        handleDeepLink(address)
         setStart(MainTab.Notes)
-        if (!handled) openNotes()
     }
 
     /**
@@ -239,12 +236,6 @@ internal fun NavController.markyDeeplinkHandler(): MarkyDeeplinkHandler = MarkyD
     setStart = { tab -> setMarkyStart(tab) },
     handleDeepLink = { address ->
         handleDeepLink(NavDeepLinkRequest.Builder.fromUri(NavUri(address)).build())
-    },
-    openNotes = {
-        navigate(NotesGraphRoute) {
-            popUpTo(graph.id) { inclusive = true }
-            launchSingleTop = true
-        }
     },
 )
 
