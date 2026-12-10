@@ -2,6 +2,7 @@ package com.pustovit.marky.deeplink
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import com.pustovit.marky.core.designsystem.component.MainTab
 import kotlin.test.Test
 
 class MarkyDeeplinkHandlerTest {
@@ -31,13 +32,13 @@ class MarkyDeeplinkHandlerTest {
     @Test
     fun `the address tab is the graph start only while the link is handled`() {
         listOf(
-            "marky://notes/gone" to MarkyTab.Notes,
-            "marky://search" to MarkyTab.Notes,
-            "marky://tasks/2026-12-09" to MarkyTab.Tasks,
-            "marky://tasks/2026-12-09/buy-milk" to MarkyTab.Tasks,
-            "marky://tasks/2026-13-40" to MarkyTab.Tasks,
-            "marky://tasks/2026-13-40/buy-milk" to MarkyTab.Tasks,
-            "marky://weather" to MarkyTab.Weather,
+            "marky://notes/gone" to MainTab.Notes,
+            "marky://search" to MainTab.Notes,
+            "marky://tasks/2026-12-09" to MainTab.Tasks,
+            "marky://tasks/2026-12-09/buy-milk" to MainTab.Tasks,
+            "marky://tasks/2026-13-40" to MainTab.Tasks,
+            "marky://tasks/2026-13-40/buy-milk" to MainTab.Tasks,
+            "marky://weather" to MainTab.Weather,
         ).forEach { (raw, tab) ->
             val events = mutableListOf<String>()
             MarkyDeeplinkHandler(
@@ -49,7 +50,7 @@ class MarkyDeeplinkHandlerTest {
                 raw to listOf(
                     "tab:$tab",
                     "handle:${normalizeMarkyAddress(raw)}",
-                    "tab:${MarkyTab.Notes}",
+                    "tab:${MainTab.Notes}",
                 ),
             )
         }
@@ -96,9 +97,9 @@ class MarkyDeeplinkHandlerTest {
         ).open("marky://weather")
         assertThat(events).isEqualTo(
             listOf(
-                "tab:${MarkyTab.Weather}",
+                "tab:${MainTab.Weather}",
                 "handle:$MARKY_WEATHER",
-                "tab:${MarkyTab.Notes}",
+                "tab:${MainTab.Notes}",
                 "notes",
             ),
         )
