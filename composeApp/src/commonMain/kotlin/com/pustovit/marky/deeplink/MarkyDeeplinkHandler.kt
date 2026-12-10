@@ -10,7 +10,7 @@ import com.pustovit.marky.feature.weather.presentation.navigation.WeatherGraphRo
 /**
  * Turns one raw link into a single [handleDeepLink] call.
  * The graph start is the link's tab only for that call, then notes again.
- * A missing string does nothing.
+ * A missing string, or one that does not normalize, does nothing.
  */
 internal class MarkyDeeplinkHandler(
     private val setStart: (MarkyTab) -> Unit,
@@ -19,7 +19,7 @@ internal class MarkyDeeplinkHandler(
 ) {
     fun open(raw: String?) {
         if (raw == null) return
-        val address = normalizeMarkyAddress(raw)
+        val address = normalizeMarkyAddress(raw) ?: return
         // handleDeepLink rebuilds the stack from the graph start, so the link's tab is selected first.
         setStart(tabOfMarkyAddress(address))
         val handled = handleDeepLink(address)

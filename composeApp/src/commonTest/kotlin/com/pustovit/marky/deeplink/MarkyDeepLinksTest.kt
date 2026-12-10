@@ -26,11 +26,10 @@ class MarkyDeepLinksTest {
             "marky://tasks/2026-12-09",
             "marky://tasks/2026-12-09/buy-milk",
             "marky://weather",
-            "marky://other",
             "marky://tasks/2026-13-40",
             "marky://tasks/2026-13-40/buy-milk",
         ).forEach { raw ->
-            val address = normalizeMarkyAddress(raw)
+            val address = checkNotNull(normalizeMarkyAddress(raw))
             val matches = leafPatterns().count { pattern -> pattern.matches(address) }
             assertThat(raw to matches).isEqualTo(raw to 1)
         }

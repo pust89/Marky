@@ -90,9 +90,9 @@ class MarkyAddressTest {
     }
 
     @Test
-    fun `an unknown host becomes the notes list`() {
+    fun `an unknown host is rejected`() {
         listOf("marky://other", "marky://example.com/notes", "marky://Notes", "marky://Weather").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to MARKY_NOTES)
+            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
         }
     }
 
@@ -102,14 +102,14 @@ class MarkyAddressTest {
     }
 
     @Test
-    fun `a foreign scheme becomes the notes list`() {
+    fun `a foreign scheme is rejected`() {
         listOf("https://notes", "marky:notes", "://notes", "").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to MARKY_NOTES)
+            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
         }
     }
 
     @Test
-    fun `extra path segments become the notes list`() {
+    fun `extra path segments are rejected`() {
         listOf(
             "marky://notes/gone/",
             "marky://notes/gone/extra",
@@ -117,14 +117,14 @@ class MarkyAddressTest {
             "marky://weather/now",
             "marky://tasks/2026-12-09/buy-milk/extra",
         ).forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to MARKY_NOTES)
+            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
         }
     }
 
     @Test
-    fun `a port or userinfo becomes the notes list`() {
+    fun `a port or userinfo is rejected`() {
         listOf("marky://notes:443", "marky://user@notes", "marky:///notes").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to MARKY_NOTES)
+            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
         }
     }
 
@@ -165,9 +165,9 @@ class MarkyAddressTest {
     }
 
     @Test
-    fun `malformed percent encoding becomes the notes list`() {
+    fun `malformed percent encoding is rejected`() {
         listOf("marky://notes/%", "marky://notes/%ZZ", "marky://notes/%FF").forEach { raw ->
-            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to MARKY_NOTES)
+            assertThat(raw to normalizeMarkyAddress(raw)).isEqualTo(raw to null)
         }
     }
 
@@ -176,10 +176,9 @@ class MarkyAddressTest {
         listOf(
             "marky://notes/gone?x=1",
             "marky://tasks/2026-13-40/buy-milk",
-            "marky://other",
             "marky://notes/a%20b",
         ).forEach { raw ->
-            val once = normalizeMarkyAddress(raw)
+            val once = checkNotNull(normalizeMarkyAddress(raw))
             assertThat(raw to normalizeMarkyAddress(once)).isEqualTo(raw to once)
         }
     }

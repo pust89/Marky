@@ -20,7 +20,6 @@ class MarkyDeeplinkHandlerTest {
             "marky://tasks/2026-12-09/" to "$MARKY_TASKS/2026-12-09",
             "marky://tasks/2026-13-40" to MARKY_TASKS,
             "marky://tasks/2026-13-40/buy-milk" to MARKY_TASKS,
-            "marky://other" to MARKY_NOTES,
             "marky://notes/gone?x=1#top" to "$MARKY_NOTES/gone",
         ).forEach { (raw, address) ->
             val calls = mutableListOf<String>()
@@ -39,7 +38,6 @@ class MarkyDeeplinkHandlerTest {
             "marky://tasks/2026-13-40" to MarkyTab.Tasks,
             "marky://tasks/2026-13-40/buy-milk" to MarkyTab.Tasks,
             "marky://weather" to MarkyTab.Weather,
-            "marky://other" to MarkyTab.Notes,
         ).forEach { (raw, tab) ->
             val events = mutableListOf<String>()
             MarkyDeeplinkHandler(
@@ -64,6 +62,17 @@ class MarkyDeeplinkHandlerTest {
         handler.open("marky://weather")
         handler.open("marky://weather")
         assertThat(calls).isEqualTo(listOf(MARKY_WEATHER, MARKY_WEATHER))
+    }
+
+    @Test
+    fun `an address that does not normalize does not handle a deep link`() {
+        val calls = mutableListOf<String>()
+        MarkyDeeplinkHandler(
+            setStart = { calls += "tab" },
+            handleDeepLink = { calls += it; true },
+            openNotes = { calls += "notes" },
+        ).open("marky://other")
+        assertThat(calls).isEqualTo(emptyList())
     }
 
     @Test

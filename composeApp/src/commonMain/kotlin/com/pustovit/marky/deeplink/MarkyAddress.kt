@@ -22,27 +22,27 @@ internal fun tabOfMarkyAddress(address: String): MarkyTab = when {
 /**
  * Reduces an incoming string to one of the seven screen addresses.
  * An empty id drops that id. A date is kept only when [CalendarDay.parseIso] accepts it.
- * Query and fragment are ignored. Anything else, including another host, is the notes list.
+ * Query and fragment are ignored. Anything else, including another host, is null.
  */
-internal fun normalizeMarkyAddress(raw: String): String {
+internal fun normalizeMarkyAddress(raw: String): String? {
     val stripped = raw.trim().substringBefore('#').substringBefore('?')
     val schemeSeparator = stripped.indexOf("://")
-    if (schemeSeparator <= 0) return MARKY_NOTES
+    if (schemeSeparator <= 0) return null
     val scheme = stripped.substring(0, schemeSeparator)
-    if (!scheme.equals("marky", ignoreCase = true)) return MARKY_NOTES
+    if (!scheme.equals("marky", ignoreCase = true)) return null
     val remainder = stripped.substring(schemeSeparator + 3)
-    if (remainder.isEmpty() || remainder.contains('@')) return MARKY_NOTES
+    if (remainder.isEmpty() || remainder.contains('@')) return null
     val slash = remainder.indexOf('/')
     val host = if (slash < 0) remainder else remainder.substring(0, slash)
     val path = if (slash < 0) "" else remainder.substring(slash + 1)
-    if (host.isEmpty() || host.contains(':')) return MARKY_NOTES
-    val decoded = pathSegments(path) ?: return MARKY_NOTES
+    if (host.isEmpty() || host.contains(':')) return null
+    val decoded = pathSegments(path) ?: return null
     return when (host) {
         "notes" -> notesAddress(decoded)
-        "search" -> if (decoded.isEmpty()) MARKY_SEARCH else MARKY_NOTES
-        "weather" -> if (decoded.isEmpty()) MARKY_WEATHER else MARKY_NOTES
+        "search" -> if (decoded.isEmpty()) MARKY_SEARCH else null
+        "weather" -> if (decoded.isEmpty()) MARKY_WEATHER else null
         "tasks" -> tasksAddress(decoded)
-        else -> MARKY_NOTES
+        else -> null
     }
 }
 
@@ -51,20 +51,20 @@ private fun pathSegments(path: String): List<String>? {
     return path.split('/').map { segment -> decodeSegment(segment) ?: return null }
 }
 
-private fun notesAddress(segments: List<String>): String = when {
+private fun notesAddress(segments: List<String>): String? = when {
     segments.isEmpty() || (segments.size == 1 && segments[0].isEmpty()) -> MARKY_NOTES
     segments.size == 1 -> "$MARKY_NOTES/${encodeSegment(segments[0])}"
-    else -> MARKY_NOTES
+    else -> null
 }
 
-private fun tasksAddress(segments: List<String>): String = when (segments.size) {
+private fun tasksAddress(segments: List<String>): String? = when (segments.size) {
     0 -> MARKY_TASKS
     1 -> dayAddress(segments[0])
     2 -> {
         val day = dayAddress(segments[0])
         if (day == MARKY_TASKS || segments[1].isEmpty()) day else "$day/${encodeSegment(segments[1])}"
     }
-    else -> MARKY_NOTES
+    else -> null
 }
 
 private fun dayAddress(date: String): String =
