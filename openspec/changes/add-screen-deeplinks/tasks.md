@@ -21,6 +21,12 @@
 
 - [x] 5.1 Проверить сборку и тесты: `./gradlew :androidApp:assembleDebug`, `./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64` и `./gradlew allTests`.
 
+## 6. Общий обработчик и iOS
+
+- [x] 6.1 Перенести разбор сырой строки и единственный вызов `handleDeepLink` в класс `MarkyDeeplinkHandler` в `composeApp`. Оболочки Android и iOS строку не разбирают и `handleDeepLink` не вызывают: они передают сырую строку в класс. Пока строки нет, класс не вызывается. Если `handleDeepLink` вернул false, класс открывает список заметок. Перед вызовом класс ставит стартом графа вкладку адреса и после вызова возвращает старт на заметки. Проверка: юнит-тест класса на каждую ветку разбора, включая `marky://notes/gone`, `marky://tasks/2026-12-09`, `marky://tasks/2026-12-09/buy-milk`, `marky://tasks/2026-13-40`, `marky://tasks/2026-13-40/buy-milk` и `marky://other`; повторный адрес даёт один вызов `handleDeepLink`, отсутствие адреса вызова не даёт.
+- [x] 6.2 В `Info.plist` зарегистрировать схему `marky` без ограничения host. Swift передаёт сырую строку URL в общий код при холодном старте и при повторном открытии и не разбирает её. Проверка: в `Info.plist` есть схема `marky`, в Swift нет разбора адреса, вторая ссылка проходит через `MarkyDeeplinkHandler` один раз, запуск без ссылки класс не вызывает.
+- [x] 6.3 Проверить сборку и тесты: `./gradlew :androidApp:assembleDebug`, `./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64`, `xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'generic/platform=iOS Simulator' build` и `./gradlew allTests`.
+
 ## Workflow follow-up
 
 - Реализовывать по `openspec-apply-change`, когда нужно перейти от плана к коду.

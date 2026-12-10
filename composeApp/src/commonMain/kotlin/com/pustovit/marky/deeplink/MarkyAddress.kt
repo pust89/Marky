@@ -7,11 +7,6 @@ internal const val MARKY_SEARCH = "marky://search"
 internal const val MARKY_TASKS = "marky://tasks"
 internal const val MARKY_WEATHER = "marky://weather"
 
-data class IncomingDeepLink(
-    val id: Long,
-    val raw: String,
-)
-
 internal enum class MarkyTab {
     Notes,
     Tasks,
