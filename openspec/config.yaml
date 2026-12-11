@@ -8,6 +8,8 @@ schema: spec-driven
 #   context: |
 #     Designs and tasks must cover Windows, macOS, and Linux
 #     Write all artifacts in Spanish
+context: |
+  Before planning a feature, and again before the first edit, do all three: read AGENTS.md at the repo root, read the matching skill file in .agents/skills/<name>/SKILL.md, and take into account all nine KMP skills under .agents/skills, not only the matching one.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
@@ -30,3 +32,7 @@ schema: spec-driven
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - Before planning a feature, and again before the first edit, do all three: read AGENTS.md at the repo root, read the matching skill file in .agents/skills/<name>/SKILL.md, and take into account all nine KMP skills under .agents/skills, not only the matching one.
