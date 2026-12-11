@@ -13,6 +13,11 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.security.crypto)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.android)
+        }
         commonTest.dependencies {
             implementation(libs.assertk)
             implementation(libs.kotlinx.coroutines.test)
