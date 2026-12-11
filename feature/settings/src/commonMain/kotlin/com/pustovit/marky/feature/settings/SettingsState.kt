@@ -20,4 +20,6 @@ sealed interface SettingsAction {
     data class LockChecked(val checked: Boolean) : SettingsAction
     data class Digit(val digit: Int) : SettingsAction
     data object Delete : SettingsAction
+    data object Leave : SettingsAction
+    data object Background : SettingsAction
 }

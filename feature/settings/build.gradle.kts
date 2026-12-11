@@ -6,6 +6,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            implementation(projects.feature.pinlock)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.components.resources)
             implementation(project.dependencies.platform(libs.koin.bom))

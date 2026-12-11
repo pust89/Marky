@@ -26,6 +26,7 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             tasksDataModule,
             tasksPresentationModule,
             weatherPresentationModule,
+            pinLockPlatformModule(),
             settingsModule,
         )
     }

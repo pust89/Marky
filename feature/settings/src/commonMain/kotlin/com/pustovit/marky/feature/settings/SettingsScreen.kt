@@ -45,7 +45,10 @@ fun SettingsRoot(
     SettingsScreen(
         state = state,
         onAction = viewModel::onAction,
-        onBack = onBack,
+        onBack = {
+            viewModel.onAction(SettingsAction.Leave)
+            onBack()
+        },
     )
 }
 

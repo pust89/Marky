@@ -4,7 +4,9 @@ import ComposeApp
 @main
 struct iOSApp: App {
     init() {
-        InitKoinKt.doInitKoin(config: nil)
+        InitKoinKt.doInitKoin { _ in
+            PinLockRegistryKt.bindPinLockStore(store: KeychainPinLockStore())
+        }
     }
 
     var body: some Scene {
