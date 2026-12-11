@@ -19,9 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -29,7 +27,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.pustovit.marky.core.designsystem.component.PinEntry
 import com.pustovit.marky.core.designsystem.theme.FieldTheme
 import com.pustovit.marky.core.designsystem.theme.FieldTypography
@@ -47,7 +44,6 @@ fun PinEntryRoot(
     viewModel: PinEntryViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    PinEntryBack(enabled = state.visible)
     if (state.visible) {
         PinEntryScreen(
             state = state,
@@ -57,13 +53,6 @@ fun PinEntryRoot(
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
-@Suppress("DEPRECATION")
-@Composable
-private fun PinEntryBack(enabled: Boolean) {
-    if (LocalNavigationEventDispatcherOwner.current == null) return
-    BackHandler(enabled = enabled) {}
-}
 
 @Composable
 fun PinEntryScreen(
