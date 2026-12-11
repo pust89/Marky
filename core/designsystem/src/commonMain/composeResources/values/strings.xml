@@ -24,4 +24,5 @@
     <string name="format_quote">”</string>
     <string name="format_code">&lt;/&gt;</string>
     <string name="format_link">↗</string>
+    <string name="cd_pin_delete">Delete last digit</string>
 </resources>

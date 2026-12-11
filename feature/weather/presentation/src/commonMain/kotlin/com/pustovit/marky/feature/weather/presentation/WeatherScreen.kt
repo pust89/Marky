@@ -3,6 +3,7 @@ package com.pustovit.marky.feature.weather.presentation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,6 +17,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pustovit.marky.core.designsystem.component.FieldIcons
+import com.pustovit.marky.core.designsystem.component.IconButton
 import com.pustovit.marky.core.designsystem.component.MainTab
 import com.pustovit.marky.core.designsystem.component.MainTabBar
 import com.pustovit.marky.core.designsystem.theme.FieldTheme
@@ -23,21 +26,28 @@ import com.pustovit.marky.core.designsystem.theme.FieldTypography
 import com.pustovit.marky.core.designsystem.theme.LocalFieldColors
 import com.pustovit.marky.core.presentation.ui.UiText
 import marky.feature.weather.presentation.generated.resources.Res
+import marky.feature.weather.presentation.generated.resources.cd_settings
 import marky.feature.weather.presentation.generated.resources.weather_body
 import marky.feature.weather.presentation.generated.resources.weather_title
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun WeatherRoot(
+    onOpenSettings: () -> Unit,
     viewModel: WeatherViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    WeatherScreen(state = state)
+    WeatherScreen(
+        state = state,
+        onOpenSettings = onOpenSettings,
+    )
 }
 
 @Composable
 fun WeatherScreen(
     state: WeatherScreenState,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalFieldColors.current
@@ -47,12 +57,26 @@ fun WeatherScreen(
             .background(colors.bg)
             .statusBarsPadding(),
     ) {
-        Text(
-            text = state.title.asString(),
-            modifier = Modifier.padding(start = 20.dp, top = 4.dp, end = 20.dp, bottom = 8.dp),
-            style = FieldTypography.listTitle,
-            color = colors.ink,
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(end = 4.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            Text(
+                text = state.title.asString(),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 20.dp, top = 4.dp, bottom = 8.dp),
+                style = FieldTypography.listTitle,
+                color = colors.ink,
+            )
+            IconButton(
+                icon = FieldIcons.Settings,
+                contentDescription = stringResource(Res.string.cd_settings),
+                onClick = onOpenSettings,
+            )
+        }
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -95,6 +119,7 @@ private fun WeatherPreviewContent() {
                 title = UiText.Resource(Res.string.weather_title),
                 body = UiText.Resource(Res.string.weather_body),
             ),
+            onOpenSettings = {},
             modifier = Modifier.weight(1f),
         )
         MainTabBar(

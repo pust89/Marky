@@ -19,6 +19,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        notifyPinForeground()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        notifyPinBackground()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)

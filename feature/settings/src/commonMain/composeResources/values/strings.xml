@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_back">Back</string>
+    <string name="pin_lock">Блокировка по PIN-коду</string>
+    <string name="pin_repeat">Повторите PIN-код</string>
+    <string name="pin_mismatch">PIN-коды не совпадают</string>
+</resources>
