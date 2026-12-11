@@ -8,7 +8,8 @@ import com.pustovit.marky.feature.search.data.searchDataModule
 import com.pustovit.marky.feature.search.presentation.searchPresentationModule
 import com.pustovit.marky.feature.tasks.data.tasksDataModule
 import com.pustovit.marky.feature.tasks.presentation.tasksPresentationModule
-import com.pustovit.marky.feature.pinlock.pinLockModule
+import com.pustovit.marky.feature.pinlock.data.pinDataModule
+import com.pustovit.marky.feature.pinlock.presentation.pinPresentationModule
 import com.pustovit.marky.feature.settings.settingsModule
 import com.pustovit.marky.feature.weather.presentation.weatherPresentationModule
 import org.koin.core.context.startKoin
@@ -27,8 +28,8 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             tasksDataModule,
             tasksPresentationModule,
             weatherPresentationModule,
-            pinLockPlatformModule(),
-            pinLockModule,
+            pinDataModule,
+            pinPresentationModule,
             settingsModule,
         )
     }

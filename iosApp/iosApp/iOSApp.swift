@@ -6,9 +6,7 @@ struct iOSApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
-        InitKoinKt.doInitKoin { _ in
-            PinLockRegistryKt.bindPinLockStore(store: KeychainPinLockStore())
-        }
+        InitKoinKt.doInitKoin(config: nil)
     }
 
     var body: some Scene {

@@ -1,12 +1,12 @@
 package com.pustovit.marky.feature.settings
 
 import androidx.lifecycle.ViewModel
-import com.pustovit.marky.feature.pinlock.PinLockStore
+import com.pustovit.marky.core.domain.pinlock.PinRepository
 
 class SettingsViewModel(
-    store: PinLockStore,
+    repository: PinRepository,
 ) : ViewModel() {
-    private val session = PinSetupSession(store)
+    private val session = PinSetupSession(repository)
     val state = session.state
 
     fun onAction(action: SettingsAction) = session.onAction(action)

@@ -9,7 +9,7 @@ plugins {
 kotlin {
     targets.withType(KotlinNativeTarget::class.java).configureEach {
         binaries.withType(Framework::class.java).configureEach {
-            export(projects.feature.pinlock)
+            linkerOpts("-framework", "Security")
             binaryOption("bundleId", "com.pustovit.marky.composeapp")
         }
     }
@@ -34,7 +34,8 @@ kotlin {
             implementation(projects.feature.tasks.data)
             implementation(projects.feature.tasks.presentation)
             implementation(projects.feature.weather.presentation)
-            api(projects.feature.pinlock)
+            implementation(projects.feature.pinlock.data)
+            implementation(projects.feature.pinlock.presentation)
             implementation(projects.feature.settings)
             implementation(libs.androidx.navigation.compose)
             implementation(libs.kotlinx.serialization.json)

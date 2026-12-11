@@ -1,14 +1,15 @@
 package com.pustovit.marky
 
-import com.pustovit.marky.feature.pinlock.PinLock
+import com.pustovit.marky.core.domain.pinlock.PinRepository
 import org.koin.mp.KoinPlatform
 
 fun notifyPinBackground() {
-    sharedPinLock()?.onBackground()
+    sharedPinRepository()?.onBackground()
 }
 
 fun notifyPinForeground() {
-    sharedPinLock()?.onForeground()
+    sharedPinRepository()?.onForeground()
 }
 
-private fun sharedPinLock(): PinLock? = KoinPlatform.getKoinOrNull()?.getOrNull<PinLock>()
+private fun sharedPinRepository(): PinRepository? =
+    KoinPlatform.getKoinOrNull()?.getOrNull<PinRepository>()

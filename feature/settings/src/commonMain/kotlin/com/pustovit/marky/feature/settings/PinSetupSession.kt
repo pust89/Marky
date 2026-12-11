@@ -1,19 +1,15 @@
 package com.pustovit.marky.feature.settings
 
 import com.pustovit.marky.core.designsystem.component.PinDigitCount
-import com.pustovit.marky.feature.pinlock.PinLockRecord
-import com.pustovit.marky.feature.pinlock.PinLockStore
-import com.pustovit.marky.feature.pinlock.PinSecret
-import com.pustovit.marky.feature.pinlock.randomPinSalt
+import com.pustovit.marky.core.domain.pinlock.PinRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 class PinSetupSession(
-    private val store: PinLockStore,
-    private val newSalt: () -> ByteArray = ::randomPinSalt,
+    private val repository: PinRepository,
 ) {
-    private val _state = MutableStateFlow(SettingsState(lockOn = readSavedPin()))
+    private val _state = MutableStateFlow(SettingsState(lockOn = repository.enabled()))
     val state = _state.asStateFlow()
 
     private var newPin = ""
@@ -45,7 +41,7 @@ class PinSetupSession(
             }
         } else if (current.lockOn || current.step != SettingsPinStep.Hidden || current.showMismatch) {
             if (current.lockOn) {
-                store.clear()
+                repository.clear()
             }
             clearDraft()
         }
@@ -75,15 +71,7 @@ class PinSetupSession(
                 repeatPin += digit.toString()
                 if (nextCount == PinDigitCount) {
                     if (repeatPin == newPin) {
-                        val secret = PinSecret.create(newPin, newSalt())
-                        store.write(
-                            PinLockRecord(
-                                salt = secret.salt,
-                                hash = secret.hash,
-                                failedAttempts = 0,
-                                lockoutUntilMillis = null,
-                            ).encode(),
-                        )
+                        repository.save(newPin)
                         newPin = ""
                         repeatPin = ""
                         _state.value = SettingsState(lockOn = true)
@@ -122,12 +110,5 @@ class PinSetupSession(
         newPin = ""
         repeatPin = ""
         _state.value = SettingsState()
-    }
-
-    private fun readSavedPin(): Boolean {
-        val blob = store.read()
-        if (blob.unreadable) return false
-        val bytes = blob.bytes ?: return false
-        return PinLockRecord.decode(bytes) != null
     }
 }

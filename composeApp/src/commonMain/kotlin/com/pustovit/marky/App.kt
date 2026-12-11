@@ -25,7 +25,7 @@ import com.pustovit.marky.core.designsystem.theme.LocalFieldColors
 import com.pustovit.marky.deeplink.MarkyDeepLinks
 import com.pustovit.marky.deeplink.attachMarkyDeeplinkHandler
 import com.pustovit.marky.deeplink.markyDeeplinkHandler
-import com.pustovit.marky.feature.pinlock.PinEntryRoot
+import com.pustovit.marky.feature.pinlock.presentation.PinEntryRoot
 import com.pustovit.marky.feature.notes.presentation.navigation.NoteListRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.NoteRoute
 import com.pustovit.marky.feature.notes.presentation.navigation.NotesGraphRoute
