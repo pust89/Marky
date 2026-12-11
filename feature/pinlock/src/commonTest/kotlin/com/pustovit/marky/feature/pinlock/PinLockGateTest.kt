@@ -134,6 +134,80 @@ class PinLockGateTest {
         assertThat(store.writeCount).isEqualTo(0)
         assertThat(store.read().bytes!!.toList()).isEqualTo(bytes)
     }
+
+    @Test
+    fun `a pin saved after startup stays open at 60 000 ms`() {
+        val clock = ManualClock(1_000)
+        val store = MemoryPinLockStore()
+        val lock = PinLock(store, clock)
+        lock.coldStart()
+        store.write(memoryStoreWithPin("1234").read().bytes!!)
+
+        lock.onBackground()
+        clock.millis = 1_000 + 60_000
+
+        assertThat(lock.onForeground()).isEqualTo(PinAccess.Open)
+    }
+
+    @Test
+    fun `a pin saved after startup locks after 60 001 ms`() {
+        val clock = ManualClock(1_000)
+        val store = MemoryPinLockStore()
+        val lock = PinLock(store, clock)
+        lock.coldStart()
+        store.write(memoryStoreWithPin("1234").read().bytes!!)
+
+        lock.onBackground()
+        clock.millis = 1_000 + 60_001
+
+        assertThat(lock.onForeground()).isEqualTo(PinAccess.Locked)
+        assertThat(lock.filledCount).isEqualTo(0)
+    }
+
+    @Test
+    fun `removing the pin after it was accepted stays open after a long background`() {
+        val clock = ManualClock(1_000)
+        val store = memoryStoreWithPin("1234")
+        val lock = PinLock(store, clock)
+        lock.coldStart()
+        lock.enter(1, 2, 3, 4)
+        store.clear()
+
+        lock.onBackground()
+        clock.millis = 1_000 + 120_000
+
+        assertThat(lock.onForeground()).isEqualTo(PinAccess.Open)
+        assertThat(lock.filledCount).isEqualTo(0)
+    }
+
+    @Test
+    fun `an unreadable store on return opens the app`() {
+        val clock = ManualClock(1_000)
+        val store = memoryStoreWithPin("1234")
+        val lock = PinLock(store, clock)
+        lock.coldStart()
+        store.blob = PinLockBlob(bytes = null, unreadable = true)
+
+        lock.onBackground()
+        clock.millis = 1_000 + 1
+
+        assertThat(lock.onForeground()).isEqualTo(PinAccess.Open)
+    }
+
+    @Test
+    fun `a short background keeps the digits already entered`() {
+        val clock = ManualClock(1_000)
+        val lock = PinLock(memoryStoreWithPin("1234"), clock)
+        lock.coldStart()
+        lock.enter(1, 2)
+
+        lock.onBackground()
+        clock.millis = 1_000 + 10_000
+        lock.onForeground()
+
+        assertThat(lock.access).isEqualTo(PinAccess.Locked)
+        assertThat(lock.filledCount).isEqualTo(2)
+    }
 }
 
 private fun openLock(clock: ManualClock): PinLock {

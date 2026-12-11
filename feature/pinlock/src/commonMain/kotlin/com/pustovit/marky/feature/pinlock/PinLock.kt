@@ -16,6 +16,7 @@ class PinLock internal constructor(
     private var record: PinLockRecord? = null
     private var entry = ""
     private var backgroundAt: Long? = null
+    private val onChange = mutableListOf<() -> Unit>()
     var access: PinAccess = PinAccess.Open
         private set
 
@@ -37,6 +38,16 @@ class PinLock internal constructor(
     val inputBlocked: Boolean
         get() = lockoutUntilMillis != null
 
+    fun waitSeconds(): Int {
+        val until = lockoutUntilMillis ?: return 0
+        return pinWaitSeconds(until, now())
+    }
+
+    fun addOnChange(listener: () -> Unit): () -> Unit {
+        onChange += listener
+        return { onChange -= listener }
+    }
+
     fun coldStart(): PinAccess {
         backgroundAt = null
         entry = ""
@@ -52,13 +63,21 @@ class PinLock internal constructor(
     fun onForeground(): PinAccess {
         val started = backgroundAt
         backgroundAt = null
-        if (started != null && access == PinAccess.Open && record != null) {
+        record = readRecord()
+        if (record == null) {
+            entry = ""
+            access = PinAccess.Open
+            changed()
+            return access
+        }
+        if (started != null && access == PinAccess.Open) {
             val elapsed = now() - started
             if (elapsed > BACKGROUND_OPEN_MILLIS) {
                 access = PinAccess.Locked
                 entry = ""
             }
         }
+        changed()
         return access
     }
 
@@ -116,6 +135,10 @@ class PinLock internal constructor(
 
     private fun now(): Long = clock.now().toEpochMilliseconds()
 
+    private fun changed() {
+        onChange.toList().forEach { it() }
+    }
+
     private companion object {
         const val PIN_LENGTH = 4
         const val LOCK_AFTER_FAILURES = 3
@@ -133,4 +156,24 @@ class PinLock internal constructor(
             return now + LOCKOUT_MILLIS
         }
     }
+}
+
+internal fun pinWaitSeconds(untilMillis: Long, nowMillis: Long): Int {
+    val remaining = millisUntil(untilMillis, nowMillis)
+    if (remaining <= 0L) return 0
+    val seconds = if (remaining > Long.MAX_VALUE - 999L) {
+        Long.MAX_VALUE / 1000L
+    } else {
+        (remaining + 999L) / 1000L
+    }
+    return if (seconds > Int.MAX_VALUE) Int.MAX_VALUE else seconds.toInt()
+}
+
+private fun millisUntil(untilMillis: Long, nowMillis: Long): Long {
+    if (untilMillis <= nowMillis) return 0L
+    if (nowMillis == Long.MIN_VALUE && untilMillis >= 0L) return Long.MAX_VALUE
+    if (nowMillis < 0L && untilMillis >= 0L && untilMillis > Long.MAX_VALUE + nowMillis) {
+        return Long.MAX_VALUE
+    }
+    return untilMillis - nowMillis
 }

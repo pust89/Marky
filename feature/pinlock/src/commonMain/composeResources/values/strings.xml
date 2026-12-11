@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pin_wrong">Неверный PIN-код</string>
+    <string name="pin_wait">Повторите через %1$d с</string>
+</resources>

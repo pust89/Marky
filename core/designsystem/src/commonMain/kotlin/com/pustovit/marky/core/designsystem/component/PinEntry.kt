@@ -60,12 +60,13 @@ fun PinEntry(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    animateEntrance: Boolean = true,
 ) {
     val colors = LocalFieldColors.current
     val inspection = LocalInspectionMode.current
-    val progress = remember { Animatable(if (inspection) 1f else 0f) }
-    LaunchedEffect(Unit) {
-        if (!inspection) {
+    val progress = remember { Animatable(if (inspection || !animateEntrance) 1f else 0f) }
+    LaunchedEffect(animateEntrance) {
+        if (!inspection && animateEntrance) {
             progress.animateTo(1f, tween(PinEnterMillis))
         }
     }
