@@ -6,8 +6,8 @@
 
 ## What Changes
 
-- `:feature:pinlock` заменяется тремя модулями: `domain`, `data`, `presentation`.
-- В `domain` остаются модель `PinGate` и интерфейс `PinRepository`. Соль, хеш, четыре цифры, попытки, пауза и порог фона живут в реализации репозитория.
+- `:feature:pinlock` заменяется двумя модулями: `data` и `presentation`. Отдельного `:feature:pinlock:domain` нет.
+- `PinGate` и `PinRepository` лежат в `core:domain`. Соль, хеш, четыре цифры, попытки, пауза и порог фона живут в реализации репозитория.
 - В `data` источник `PinLocalDataSource` читает и пишет байты. `androidMain` и `iosMain` каждый отдаёт его своим Koin-модулем. Репозиторий в `commonMain` зависит от этого источника.
 - Keychain переезжает из Swift в `iosMain`. Реестр `PinLockStore` и `pinLockPlatformModule` в `composeApp` удаляются.
 - Экран ввода остаётся в `presentation`. Настройки по-прежнему ведут два шага ввода и вызывают репозиторий. Видимое поведение не меняется.
@@ -26,8 +26,8 @@
 
 ## Impact
 
-- Новые Gradle-модули `:feature:pinlock:domain`, `:feature:pinlock:data`, `:feature:pinlock:presentation`. Модуль `:feature:pinlock` удаляется.
-- `:feature:settings` зависит только от `domain` и вызывает `enabled`, `save` и `clear`.
+- Новые Gradle-модули `:feature:pinlock:data` и `:feature:pinlock:presentation`. Модуль `:feature:pinlock` удаляется. В `core:domain` добавляются `PinGate` и `PinRepository`.
+- `:feature:settings` зависит от `core:domain` и вызывает `enabled`, `save` и `clear`. От pinlock настройки не зависят.
 - `composeApp` подключает Koin-модуль `data`, рисует экран из `presentation` и по-прежнему сообщает уход в фон. Экспорт pinlock во фреймворк iOS убирается.
 - `androidApp` по-прежнему вызывает сигналы фона из `onStart` и `onStop`. EncryptedSharedPreferences остаются, зависимость `androidx.security:security-crypto` переезжает в `data`.
 - `iosApp`: удаляется `KeychainPinLockStore.swift`. Сигналы `scenePhase` остаются.

@@ -16,7 +16,7 @@ Android регистрирует `EncryptedPinLockStore` модулем `pinLock
 
 - Один публичный вход в фичу: `PinRepository`.
 - Платформенный источник байтов виден в репозитории как `PinLocalDataSource` и приходит из Koin-модуля `androidMain` или `iosMain`.
-- Настройки зависят только от `domain`.
+- Настройки зависят от `core:domain` и не знают модулей pinlock.
 - Уже сохранённый PIN читается после обновления.
 
 **Non-Goals:**
@@ -30,19 +30,19 @@ Android регистрирует `EncryptedPinLockStore` модулем `pinLock
 
 ## Decisions
 
-### Три модуля
+### Два модуля и контракт в core
 
 | Модуль | Плагин | Содержимое |
 |---|---|---|
-| `:feature:pinlock:domain` | `kmp.library` | `PinGate`, `PinRepository` |
-| `:feature:pinlock:data` | `kmp.library` | реализация репозитория, кодек, хеш, `PinLocalDataSource`, платформенные Koin-модули |
+| `core:domain` | уже есть | `PinGate`, `PinRepository` в пакете `pinlock` |
+| `:feature:pinlock:data` | `kmp.library` | `LocalPinRepository`, кодек, хеш, `PinLocalDataSource`, платформенные Koin-модули |
 | `:feature:pinlock:presentation` | `cmp.feature` | экран, состояние экрана, ViewModel, строки, Koin ViewModel |
 
-`domain` зависит от `kotlinx-coroutines-core` из-за `StateFlow`. `data` зависит от `domain` и Koin. `presentation` зависит от `domain`. `data` и `presentation` друг друга не знают. `:feature:settings` зависит от `domain`. `composeApp` зависит от `data` и `presentation`.
+`PinRepository` отдаёт `StateFlow`. `core:domain` уже тянет `kotlinx-coroutines-core` через `api`, новую зависимость из-за PIN не добавляем. `data` и `presentation` зависят от `core:domain` и друг друга не знают. `:feature:settings` зависит от `core:domain` и не зависит от pinlock. `composeApp` зависит от `data` и `presentation`.
 
-Модуль `:feature:pinlock` удаляется. Каталог `feature/pinlock/` остаётся родителями трёх новых модулей и сам в `settings.gradle.kts` не входит.
+Модуля `:feature:pinlock:domain` нет: контракт нужен двум фичам, поэтому он лежит в `core`, как `Note` для заметок и поиска. Модуль `:feature:pinlock` удаляется. Каталог `feature/pinlock/` остаётся родителем `data` и `presentation` и сам в `settings.gradle.kts` не входит.
 
-Альтернатива — оставить правила в `domain` отдельным классом рядом с интерфейсом. Она не принимается: в `domain` только модель и интерфейс, иначе фича снова читается из нескольких объектов.
+Альтернатива — положить `PinRepository` в `:feature:pinlock:domain` и пустить туда настройки. Она не принимается: фичи не зависят друг от друга.
 
 ### Репозиторий — единственный объект с поведением
 
@@ -64,7 +64,7 @@ PinRepository
   waitSeconds(): Int
 ```
 
-`PinRepositoryImpl` в `commonMain` модуля `data` — единственный singleton Koin. В конструкторе он читает источник: это холодный старт, отдельного метода нет. В памяти он держит запись, набранные цифры и метку фона. В источник пишется только закодированная запись.
+`LocalPinRepository` в `commonMain` модуля `data` — единственный singleton Koin. Имя без суффикса `Impl`: источник один и локальный. Публичный тип при этом называется репозиторием, потому что снаружи фичи виден именно он, а байты остаются внутри. В конструкторе он читает источник: это холодный старт, отдельного метода нет. В памяти он держит запись, набранные цифры и метку фона. В источник пишется только закодированная запись.
 
 `save` принимает четыре цифры, пишет новую соль и SHA-256, обнуляет счётчик и метку паузы и оставляет ворота открытыми. Строка другой длины не записывается. `clear` удаляет байты, цифры и метку фона и открывает ворота. `enabled` — истина, когда в памяти есть разобранная запись.
 
@@ -76,11 +76,13 @@ PinRepository
 
 Время берётся из `Clock.System` внутри реализации. Отдельный порт часов не вводится.
 
+`Result` и `DataError` не вводим. Нечитаемое хранилище по спеке ведёт себя как отсутствие PIN, а не как отдельная ошибка на экране. Сбой записи по-прежнему прерывает вызов, как сейчас `check` у Android-хранилища.
+
 Альтернатива — оставить сессию ввода в `presentation`, а репозиторию отдать только `save` / `check` / `clear`. Она не принимается: тогда поведение фичи снова разъезжается по двум объектам.
 
 ### LocalDataSource — байты, не PIN
 
-Интерфейс живёт в `data`, не в `domain`. Его видит только репозиторий.
+Интерфейс живёт в `data`. Его видит только `LocalPinRepository`. В `core:domain` его нет: настройки и экран байты не читают.
 
 ```text
 PinLocalDataSource
@@ -94,13 +96,13 @@ expect val pinLocalDataSourceModule: Module
 
 val pinDataModule = module {
   includes(pinLocalDataSourceModule)
-  single<PinRepository> { PinRepositoryImpl(get()) }
+  singleOf(::LocalPinRepository) { bind<PinRepository>() }
 }
 ```
 
 `androidMain` отдаёт `actual` с `EncryptedPinLocalDataSource(androidContext())`: EncryptedSharedPreferences, ключ AES256_GCM в Android Keystore, те же схемы шифрования ключа и значения, что сейчас. `androidContext` по-прежнему ставит `MarkyApplication`. Зависимость `androidx.security:security-crypto` переезжает в `androidMain` модуля `data`.
 
-`iosMain` отдаёт `actual` с `KeychainPinLocalDataSource`. Вызовы те же, что у текущего Swift: `SecItemCopyMatching`, `SecItemUpdate`, `SecItemAdd`, `SecItemDelete`. `PinLockRegistry`, `bindPinLockStore` и `KeychainPinLockStore.swift` удаляются. `iOSApp` больше не регистрирует хранилище в `config` у `initKoin`. Каталог `iosApp` подхватывается синхронизированной группой Xcode, отдельная правка `pbxproj` не нужна.
+`iosMain` отдаёт `actual` с `KeychainPinLocalDataSource`. Вызовы те же, что у текущего Swift: `SecItemCopyMatching`, `SecItemUpdate`, `SecItemAdd`, `SecItemDelete`. `PinLockRegistry`, `bindPinLockStore` и `KeychainPinLockStore.swift` удаляются. `iOSApp` вызывает `InitKoinKt.doInitKoin(config: nil)`. Пустую лямбду `config` не оставляем. Каталог `iosApp` подхватывается синхронизированной группой Xcode, отдельная правка `pbxproj` не нужна.
 
 `import Security` исчезнет вместе со Swift-файлом. `composeApp` на iOS-бинарниках добавляет `linkerOpts("-framework", "Security")`, чтобы символы Keychain закрылись при линковке фреймворка `ComposeApp`.
 
@@ -110,9 +112,9 @@ val pinDataModule = module {
 
 `PinEntryScreen`, строки `pin_wrong` и `pin_wait`, `PinEntryState` и `PinEntryViewModel` переезжают в `presentation`. Превью остаются на экране. `PinEntryRoot` по-прежнему стоит слоем в `App()`.
 
-ViewModel собирает `gate`, передаёт цифры и удаление в репозиторий и раз в 250 мс перечитывает `waitSeconds()`, пока идёт пауза. Флаг «неверный PIN» остаётся во ViewModel: репозиторий его не хранит. Надписи по-прежнему берутся из ресурсов модуля.
+ViewModel собирает `gate`, передаёт цифры и удаление в репозиторий и раз в 250 мс перечитывает `waitSeconds()`, пока идёт пауза. Флаг «неверный PIN» остаётся во ViewModel: репозиторий его не хранит. Текст «Неверный PIN-код» и «Повторите через N с» ViewModel кладёт в состояние как `UiText.Resource`. Экран показывает его через `asString()` и сам `stringResource` не вызывает. `Event` нет: одноразового эффекта, о котором знает только ViewModel, нет. `koinViewModel()` остаётся в `PinEntryRoot`. Экран настроек на `UiText` не перекладываем.
 
-`pinPresentationModule` регистрирует только ViewModel. Репозиторий он не создаёт.
+`pinPresentationModule` регистрирует только ViewModel через `viewModelOf`. Репозиторий он не создаёт.
 
 ### Настройки вызывают репозиторий
 
@@ -124,7 +126,7 @@ ViewModel собирает `gate`, передаёт цифры и удалени
 
 `initKoin` подключает `pinDataModule` и `pinPresentationModule`. `pinLockModule` и `pinLockPlatformModule` удаляются вместе с `PinLockPlatform.kt` и обоими `actual`.
 
-`notifyPinBackground` и `notifyPinForeground` остаются в `composeApp` и зовут тот же singleton. `MainActivity` и `iOSApp` свои вызовы не меняют, кроме удаления `bindPinLockStore` из `iOSApp.init`.
+`notifyPinBackground` и `notifyPinForeground` остаются в `composeApp` и зовут тот же singleton. `MainActivity` свои вызовы не меняет. `iOSApp` убирает `bindPinLockStore` и передаёт в `doInitKoin` пустой `config: nil`.
 
 `export(projects.feature.pinlock)` и `api` на старый модуль убираются. Swift типы pinlock больше не использует. `composeApp` зависит от новых модулей через `implementation`.
 
@@ -132,7 +134,7 @@ ViewModel собирает `gate`, передаёт цифры и удалени
 
 - [Сдвиг байтового формата или атрибутов Keychain забывает сохранённый PIN] → раскладка версии 1, файл `pin_lock`, ключ `record`, сервис и аккаунт Keychain не меняются.
 - [Без Swift `Security.framework` может не попасть в линковку] → `linkerOpts("-framework", "Security")` на iOS-бинарниках `composeApp`.
-- [Удаление тестов прячет регрессию до следующей задачи] → это принятая граница. Проверка этого change — сборка Android и iOS и оставшиеся тесты `allTests`.
+- [Удаление тестов прячет регрессию до следующей задачи] → это принятая граница. Проверка этого change — сборка Android и iOS и оставшиеся тесты `allTests`. Следующая задача с тестами должна подставить часы: `Clock.System` в юнит-тест не годится.
 - [Singleton создаётся при первом `get`] → холодный старт совпадает с первым обращением из `PinEntryRoot` или из сигнала фона. Оба идут через тот же Koin.
 
 ## Migration Plan
